@@ -1,0 +1,16 @@
+{
+  "email_id": "sample-002",
+  "subject": "Your order has shipped — Order #112-3456789",
+  "body": "Hello, your order has been shipped and is on its way. Estimated delivery: Thursday. Track your package at the link below.",
+  "sender": "shipment-tracking@amazon.com",
+  "reply_to": "shipment-tracking@amazon.com",
+  "headers": {
+    "spf": "pass",
+    "dkim": "pass",
+    "message-id": "abc123@amazon.com"
+  },
+  "urls": [
+    "https://amazon.com/track?order=112-3456789"
+  ],
+  "attachments": []
+}

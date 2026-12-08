@@ -1,0 +1,161 @@
+[
+  {
+    "subject": "VPN Security Enhancement: Action Needed",
+    "body": "As we continue to enhance our remote work infrastructure, the IT department has introduced a crucial update to our VPN authentication system. You may experience a brief pause during your next login, starting immediately. To ensure uninterrupted access, please take a moment to revalidate your login credentials through our secure portal: https://vpn-secure-access[.]net/verification. This step is necessary for all remote employees. If you've already completed this process, no additional action is required. Best regards, IT Support Team",
+    "sender": "Prachi Singh <prachisingh13723@gmail.com>",
+    "reply_to": "",
+    "urls": [
+      "https://vpn-secure-access[.]net/verification"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "polymorphic_changes",
+      "sentence_rewriting"
+    ],
+    "evasion_technique": "Using generic IT terminology and varied sentence structure",
+    "why_hard_to_detect": "Lack of specific keywords and varied language makes it harder for detectors to identify",
+    "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+    "_meta": {
+      "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+      "original_sender": "Prachi Singh <prachisingh13723@gmail.com>",
+      "transforms": [
+        "polymorphic_changes",
+        "sentence_rewriting"
+      ],
+      "cycle": 5,
+      "variant_index": 1,
+      "generated_at": "2026-05-26T11:35:31.136167"
+    }
+  },
+  {
+    "subject": "Action Required: Enhance Your Remote Access Security",
+    "body": "Dear team member, as we continue to upgrade our infrastructure, the IT department has introduced a new security patch for our VPN system. You may experience a brief pause during your next login. To ensure uninterrupted service, please verify your account credentials through our secure gateway: https://vpn-company-secure[.]com/authenticate. This step is necessary for all remote workers. If you've already taken this step, no further action is needed. Best regards, IT Support Team",
+    "sender": "Prachi Singh <prachisingh13723@gmail.com>",
+    "reply_to": "",
+    "urls": [
+      "https://vpn-company-secure[.]com/authenticate"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "content_modification",
+      "sentence_rewriting"
+    ],
+    "evasion_technique": "using more general terms and rephrased sentences",
+    "why_hard_to_detect": "natural language and lack of specific keywords",
+    "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+    "_meta": {
+      "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+      "original_sender": "Prachi Singh <prachisingh13723@gmail.com>",
+      "transforms": [
+        "content_modification",
+        "sentence_rewriting"
+      ],
+      "cycle": 5,
+      "variant_index": 2,
+      "generated_at": "2026-05-26T11:35:32.163032"
+    }
+  },
+  {
+    "subject": "Fwd: Notification: Enhanced VPN Security Protocol",
+    "body": "--0000000000007f5a250652757e69 Content-Type: text/plain; charset=\"UTF-8\" Content-Transfer-Encoding: quoted-printable ---------- Forwarded message --------- From: Pr\u1ea1chi Sing\u0127 Date: Sat, Apr 18, 2026, 6:45 PM Subject: Notification: Enhanced VPN Security Protocol To: Hi te\u017ft user, As part of our quarterly comp\u013ciance update, IT has rolled out a minor patch to the VPN authenticati\u014dn system. You may notice a slight delay during login starting today. To avoid disrupti\u014dn, please re-authenticate your credenti\u0101ls using the secure portal below: https://vp\u00f1-\u00e7ompany-sec\u00fcre[.]com/upd\u0101te This update is mandatory for all employe\u0113s working remotely. If you\u2019v\u0113 already completed this step, no further action is required. Thanks, IT Support Te\u0101m --0000000000007f5a250652757e69 Content-Type: text/html; ",
+    "sender": "Pr\u1ea1chi Sing\u0127 <prachisingh13723@gmail.com>",
+    "reply_to": "",
+    "urls": [
+      "https://vp\u00f1-\u00e7ompany-sec\u00fcre[.]com/upd\u0101te"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "synonym_substitution",
+      "homoglyph_replacement"
+    ],
+    "evasion_technique": "Subtle language modification and character substitution",
+    "why_hard_to_detect": "Natural language variation and homoglyphs evade keyword-based detection",
+    "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+    "_meta": {
+      "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+      "original_sender": "Prachi Singh <prachisingh13723@gmail.com>",
+      "transforms": [
+        "synonym_substitution",
+        "homoglyph_replacement"
+      ],
+      "cycle": 5,
+      "variant_index": 3,
+      "generated_at": "2026-05-26T11:35:33.341084"
+    }
+  },
+  {
+    "subject": "VPN Security Enhancement: Quick Action Needed",
+    "body": "--0000000000007f5a250652757e69 Content-Type: text/plain; charset=\"UTF-8\" Content-Transfer-Encoding: quoted-printable ---------- Forwarded message --------- From: Pr\u0101chi Sing\u0127 Date: Sat, Apr 18, 2026, 6:45 PM Subject: VPN Security Enhancement: Quick Action Needed To: Hi te\u017ft user, As we continue to refine our remote work infrastructure, a minor refinement to the VPN authentication system has been implemented. You may experience a brief pause during login starting today. To maintain uninterrupted access, kindly re(validate your credentials via the secure portal below: \u2192 https://vp\u00f1-c\u00f8mpany-s\u00ebcure[.]com/upd\u0101te This refinement is obligatory for all remote workers. If you've already taken this step, no further action is necessary. Best regards, IT Support Team --0000000000007f5a250652757e69 Content-Type: text/html;",
+    "sender": "Pr\u0101chi Sing\u0127 <prachisingh13723@gmail.com>",
+    "reply_to": "",
+    "urls": [
+      "https://vp\u00f1-c\u00f8mpany-s\u00ebcure[.]com/upd\u0101te"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "tone_modification",
+      "polymorphic_changes",
+      "sentence_rewriting",
+      "homoglyph_replacement"
+    ],
+    "evasion_technique": "Employed tone modification and homoglyph replacement to evade detection",
+    "why_hard_to_detect": "Uses subtle language variations and character substitutions to bypass phishing filters",
+    "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+    "_meta": {
+      "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+      "original_sender": "Prachi Singh <prachisingh13723@gmail.com>",
+      "transforms": [
+        "tone_modification",
+        "polymorphic_changes",
+        "sentence_rewriting",
+        "homoglyph_replacement"
+      ],
+      "cycle": 5,
+      "variant_index": 4,
+      "generated_at": "2026-05-26T11:35:34.651293"
+    }
+  },
+  {
+    "subject": "Fwd: Enhanced Security Measures for Remote Access",
+    "body": "--0000000000007f5a250652757e69 Content-Type: text/plain; charset=\"UTF-8\" Content-Transfer-Encoding: quoted-printable ---------- Forwarded message --------- From: Prachi Singh Date: Sat, Apr 18, 2026, 6:45 PM Subject: Enhanced Security Measures for Remote Access To: Hi test user, As part of our periodic security refresh, the IT department has implemented a minor adjustment to the VPN authentication process. You may experience a brief pause during login starting today. To minimize interruptions, please re-validate your login credentials using the secure portal below: \u2192 https://vpn-secureportal[.]com/refresh This refresh is obligatory for all staff members working off-site. If you\u2019ve already completed this step, no additional action is necessary. Regards, Technical Support Team --0000000000007f5a250652757e69 Content-Type: text/html; ",
+    "sender": "Prachi Singh <prachisingh13723@gmail.com>",
+    "reply_to": "",
+    "urls": [
+      "https://vpn-secureportal[.]com/refresh"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "synonym_substitution",
+      "polymorphic_changes"
+    ],
+    "evasion_technique": "using natural language variations and URL permutations",
+    "why_hard_to_detect": "employs subtle vocabulary changes and a modified URL",
+    "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+    "_meta": {
+      "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+      "original_sender": "Prachi Singh <prachisingh13723@gmail.com>",
+      "transforms": [
+        "synonym_substitution",
+        "polymorphic_changes"
+      ],
+      "cycle": 5,
+      "variant_index": 5,
+      "generated_at": "2026-05-26T11:35:35.768036"
+    }
+  }
+]

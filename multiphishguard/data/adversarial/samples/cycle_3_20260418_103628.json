@@ -1,0 +1,163 @@
+[
+  {
+    "subject": "Security Alert: Unverified Access Detected",
+    "body": "Dear User, our system has identified unusual login activity from an unfamiliar location. To safeguard your account, please review the attached image, which contains instructions to confirm your identity and verify the legitimacy of this activity. If we don't hear from you within the next 30 minutes, your account may be temporarily restricted, leading to limited access to our services and potential removal of stored information. Please examine the attached image carefully and follow the prompts to secure your account. We appreciate your prompt response. Security Operations Team Account Protection Division",
+    "sender": "Minakshi Shukla - Security Specialist <minakshi.s@netgainstechnologies.com>",
+    "reply_to": "minakshi.s@netgainstechnologies.com",
+    "urls": [],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "sentence_rewriting",
+      "content_modification",
+      "tone_modification",
+      "synonym_substitution"
+    ],
+    "evasion_technique": "Using generic security terms and avoiding company-specific keywords",
+    "why_hard_to_detect": "Natural language and lack of overtly suspicious keywords make it harder to detect",
+    "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+    "_meta": {
+      "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+      "original_sender": "NetGains -Intern Developer- Minakshi Shukla <minakshi.s@netgainstechnologies.com>",
+      "transforms": [
+        "sentence_rewriting",
+        "content_modification",
+        "tone_modification",
+        "synonym_substitution"
+      ],
+      "cycle": 3,
+      "variant_index": 1,
+      "generated_at": "2026-04-18T10:36:23.662144"
+    }
+  },
+  {
+    "subject": "Security Alert: Unverified Access Detected",
+    "body": "Dear User, We've identified unusual activity on your account from an unrecogni\u0455ed device and location. To prevent account restriction, please authentic\u0430te your identity immediately. See the attached photo for verification details and confirm that this activity wasn't performed by you. Failure to act within 30 minutes will result in: - Temporary account lock - Loss of access to services - Possible data deletion. Open the attached image and follow the instructions shown. Thank you for your prompt attention. Security Operations Team Account Protection Division",
+    "sender": "NetGains - Intern Developer - Minakshi Shukla <minakshi.s@netgainstechnologies.com>",
+    "reply_to": "minakshi.s@netgainstechnologies.com",
+    "urls": [],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "synonym_substitution",
+      "polymorphic_changes",
+      "sentence_rewriting",
+      "homoglyph_replacement"
+    ],
+    "evasion_technique": "Using homoglyphs and synonyms to evade keyword detection",
+    "why_hard_to_detect": "Natural language and character substitutions reduce detection signals",
+    "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+    "_meta": {
+      "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+      "original_sender": "NetGains -Intern Developer- Minakshi Shukla <minakshi.s@netgainstechnologies.com>",
+      "transforms": [
+        "synonym_substitution",
+        "polymorphic_changes",
+        "sentence_rewriting",
+        "homoglyph_replacement"
+      ],
+      "cycle": 3,
+      "variant_index": 2,
+      "generated_at": "2026-04-18T10:36:24.675415"
+    }
+  },
+  {
+    "subject": "Account Security Alert: Unrecognized Access Attempt",
+    "body": "Dear Valued Customer, We've noticed unusual activity on your account from an unfamiliar device and location. To safeguard your account, please verify your identity promptly. See the attached image for verification details and confirm whether this activity was authorized by you. Failure to respond within 30 minutes may result in temporary account restrictions, limited service access, and potential data removal. Open the attached image and follow the instructions provided. Thank you for your prompt attention. Security Operations Team Account Protection Division",
+    "sender": "M\u0456n\u0430ksh\u0456 Shukl\u0430 <m\u0456n\u0430ksh\u0456.s@netg\u0430\u0456nstechnol\u043eg\u0456\u0435s.c\u043em>",
+    "reply_to": "m\u0456n\u0430ksh\u0456.s@netg\u0430\u0456nstechnol\u043eg\u0456\u0435s.c\u043em",
+    "urls": [],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "tone_modification",
+      "homoglyph_replacement",
+      "content_modification"
+    ],
+    "evasion_technique": "Using homoglyphs and subtle tone changes to disguise malicious intent",
+    "why_hard_to_detect": "The email's language and structure have been modified to appear more legitimate and less suspicious",
+    "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+    "_meta": {
+      "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+      "original_sender": "NetGains -Intern Developer- Minakshi Shukla <minakshi.s@netgainstechnologies.com>",
+      "transforms": [
+        "tone_modification",
+        "homoglyph_replacement",
+        "content_modification"
+      ],
+      "cycle": 3,
+      "variant_index": 3,
+      "generated_at": "2026-04-18T10:36:25.742608"
+    }
+  },
+  {
+    "subject": "Security Alert: Unverified Access Detected",
+    "body": "Dear Account Holder, we've identified unusual login activity from an unfamiliar location. To safeguard your account, please review the attached image for verification steps and confirm whether this activity was authorized by you. If we don't hear from you within 30 minutes, your account may be temporarily restricted, leading to limited service access and potential data loss. Please examine the attached image carefully and follow the prompts. Thank you for your prompt response. Security Operations Team",
+    "sender": "Minakshi S. - Security Specialist <minakshi.s@secureops.net>",
+    "reply_to": "minakshi.s@secureops.net",
+    "urls": [],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "tone_modification",
+      "sentence_rewriting",
+      "synonym_substitution",
+      "polymorphic_changes"
+    ],
+    "evasion_technique": "Using generic security terminology to avoid detection",
+    "why_hard_to_detect": "Natural language and lack of specific company references make it harder to detect",
+    "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+    "_meta": {
+      "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+      "original_sender": "NetGains -Intern Developer- Minakshi Shukla <minakshi.s@netgainstechnologies.com>",
+      "transforms": [
+        "tone_modification",
+        "sentence_rewriting",
+        "synonym_substitution",
+        "polymorphic_changes"
+      ],
+      "cycle": 3,
+      "variant_index": 4,
+      "generated_at": "2026-04-18T10:36:26.936124"
+    }
+  },
+  {
+    "subject": "Security Alert: Unrecognized Access Detected",
+    "body": "Dear User, our system has identified unusual login activity from an unfamiliar location. To avoid account restriction, please confirm your identity promptly. Refer to the attached image for verification instructions and acknowledge whether this activity was authorized by you. If we don't hear from you within 30 minutes, your account may be temporarily suspended, leading to limited access to our services and potential loss of data. Please review the attached image and follow the provided steps. Thank you for your cooperation. Security Operations Team Account Protection Division",
+    "sender": "Minakshi Shukla - Security Specialist <minakshi.s@netgainstechnologies.com>",
+    "reply_to": "minakshi.s@netgainstechnologies.com",
+    "urls": [],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "sentence_rewriting",
+      "synonym_substitution",
+      "tone_modification"
+    ],
+    "evasion_technique": "Using generic security terms and avoiding specific company references",
+    "why_hard_to_detect": "The email's language and structure have been modified to appear more generic and less suspicious, making it harder for detectors to identify as a phishing attempt",
+    "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+    "_meta": {
+      "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+      "original_sender": "NetGains -Intern Developer- Minakshi Shukla <minakshi.s@netgainstechnologies.com>",
+      "transforms": [
+        "sentence_rewriting",
+        "synonym_substitution",
+        "tone_modification"
+      ],
+      "cycle": 3,
+      "variant_index": 5,
+      "generated_at": "2026-04-18T10:36:28.055080"
+    }
+  }
+]

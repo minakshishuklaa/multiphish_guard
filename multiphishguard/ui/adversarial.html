@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MultiPhishGuard — Adversarial Learning Dashboard</title>
+<style>
+:root{--bg:#0d1117;--s1:#161b22;--s2:#21262d;--bd:#30363d;--tx:#e6edf3;--mu:#8b949e;
+  --gr:#3fb950;--rd:#f85149;--yl:#d29922;--bl:#58a6ff;--pu:#bc8cff;--or:#ffa657;--r:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;min-height:100vh}
+
+.hdr{background:var(--s1);border-bottom:1px solid var(--bd);padding:13px 24px;display:flex;align-items:center;gap:12px}
+.hdr h1{font-size:16px;font-weight:600}
+.hdr .sub{font-size:12px;color:var(--mu);margin-left:4px}
+.nav-link{margin-left:auto;font-size:12px;color:var(--bl);text-decoration:none;padding:5px 12px;border:1px solid rgba(88,166,255,.3);border-radius:6px}
+.nav-link:hover{background:rgba(88,166,255,.1)}
+
+.wrap{max-width:1160px;margin:0 auto;padding:22px 20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.ctitle{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+
+/* Stat cards */
+.stat-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:16px}
+.stat-val{font-size:28px;font-weight:700;margin-bottom:4px}
+.stat-lbl{font-size:12px;color:var(--mu)}
+.stat-sub{font-size:11px;color:var(--mu);margin-top:3px}
+
+/* Run button area */
+.run-area{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{padding:9px 18px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:7px}
+.bp{background:var(--bl);color:#000}.bp:hover{background:#79b8ff}.bp:disabled{opacity:.5;cursor:not-allowed}
+.bs{background:var(--s2);color:var(--tx);border:1px solid var(--bd)}.bs:hover{border-color:var(--bl)}
+.br{background:rgba(248,81,73,.15);color:var(--rd);border:1px solid rgba(248,81,73,.3)}.br:hover{background:rgba(248,81,73,.25)}
+input[type=number]{width:70px;background:var(--s2);border:1px solid var(--bd);border-radius:6px;color:var(--tx);padding:8px 10px;font-size:13px;outline:none}
+input[type=number]:focus{border-color:var(--bl)}
+
+/* Cycle progress */
+.progress-wrap{margin-top:10px}
+.step-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(48,54,61,.5)}
+.step-row:last-child{border-bottom:none}
+.step-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.step-icon.wait{background:var(--s2);color:var(--mu)}
+.step-icon.run{background:rgba(88,166,255,.2);color:var(--bl);animation:pulse 1s ease-in-out infinite}
+.step-icon.done{background:rgba(63,185,80,.2);color:var(--gr)}
+.step-icon.err{background:rgba(248,81,73,.2);color:var(--rd)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.step-txt{flex:1}
+.step-name{font-size:13px;font-weight:500}
+.step-desc{font-size:11px;color:var(--mu);margin-top:2px}
+.step-time{font-size:11px;color:var(--mu)}
+
+/* Chart */
+.chart-wrap{position:relative;height:160px;margin-top:6px}
+canvas{display:block;width:100%!important}
+
+/* Cycle history table */
+.ht{width:100%;border-collapse:collapse}
+.ht th{text-align:left;font-size:11px;color:var(--mu);font-weight:600;padding:5px 8px;border-bottom:1px solid var(--bd)}
+.ht td{padding:7px 8px;border-bottom:1px solid rgba(48,54,61,.4);font-size:12px;vertical-align:top}
+.ht tr:last-child td{border-bottom:none}
+.ht tr:hover td{background:rgba(255,255,255,.02)}
+.rate-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.rate-high{background:rgba(63,185,80,.2);color:var(--gr)}
+.rate-mid{background:rgba(210,153,34,.2);color:var(--yl)}
+.rate-low{background:rgba(248,81,73,.2);color:var(--rd)}
+
+/* Rules display */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:800px){.rules-grid{grid-template-columns:1fr}}
+.rule-group{background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:12px}
+.rg-title{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.rule-tag{display:inline-block;padding:2px 8px;margin:2px;border-radius:12px;font-size:11px;background:rgba(88,166,255,.1);color:var(--bl);border:1px solid rgba(88,166,255,.2)}
+.rule-tag.kw{background:rgba(188,140,255,.1);color:var(--pu);border-color:rgba(188,140,255,.2)}
+.rule-tag.url{background:rgba(248,81,73,.1);color:var(--rd);border-color:rgba(248,81,73,.2)}
+.rule-tag.sender{background:rgba(255,166,87,.1);color:var(--or);border-color:rgba(255,166,87,.2)}
+.empty-rules{font-size:12px;color:var(--mu);padding:8px 0}
+
+/* Missed samples */
+.miss-card{background:var(--s2);border:1px solid rgba(248,81,73,.2);border-radius:6px;padding:12px;margin-bottom:8px}
+.miss-card:last-child{margin-bottom:0}
+.miss-subject{font-size:13px;font-weight:500;color:var(--tx);margin-bottom:4px}
+.miss-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.miss-tag{font-size:11px;padding:1px 7px;border-radius:10px}
+.miss-attack{background:rgba(248,81,73,.15);color:var(--rd)}
+.miss-evasion{background:rgba(210,153,34,.15);color:var(--yl)}
+.miss-score{background:rgba(88,166,255,.1);color:var(--bl)}
+.miss-why{font-size:12px;color:var(--mu);line-height:1.4}
+
+/* Weight adjustments */
+.wa-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.wa-lbl{width:90px;font-size:12px;color:var(--mu)}
+.wa-val{font-size:13px;font-weight:600}
+.wa-bar-wrap{flex:1;position:relative;height:8px;background:var(--bd);border-radius:4px;overflow:visible}
+.wa-bar{position:absolute;height:100%;border-radius:4px;transition:width .5s}
+.wa-pos{background:var(--gr);left:50%}
+.wa-neg{background:var(--rd);right:50%}
+.wa-center{position:absolute;left:50%;top:-2px;width:1px;height:12px;background:var(--mu)}
+
+/* Log console */
+.log{background:#0a0e14;border:1px solid var(--bd);border-radius:6px;padding:12px;font-family:monospace;font-size:12px;max-height:220px;overflow-y:auto;line-height:1.6}
+.log .l-info{color:var(--bl)} .log .l-warn{color:var(--yl)} .log .l-err{color:var(--rd)} .log .l-ok{color:var(--gr)} .log .l-muted{color:var(--mu)}
+
+.ttog{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;cursor:pointer;background:var(--s2);color:var(--mu);border:1px solid var(--bd);transition:all .15s;user-select:none}
+.ttog.on{background:rgba(88,166,255,.1);color:var(--bl);border-color:rgba(88,166,255,.3)}
+.ttog.defeated{background:rgba(248,81,73,.1);color:var(--rd);border-color:rgba(248,81,73,.3)}
+.ttog.defeated.on{background:rgba(248,81,73,.15);color:var(--rd);border-color:var(--rd)}
+.spin{width:16px;height:16px;border:2px solid rgba(0,0,0,.25);border-top-color:#000;border-radius:50%;animation:sp .6s linear infinite;flex-shrink:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:28px;color:var(--mu);font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:600}
+.tag-red{background:rgba(248,81,73,.12);color:var(--rd);border:1px solid rgba(248,81,73,.3)}
+.tag-blue{background:rgba(88,166,255,.12);color:var(--bl);border:1px solid rgba(88,166,255,.3)}
+.tag-green{background:rgba(63,185,80,.12);color:var(--gr);border:1px solid rgba(63,185,80,.3)}
+.tag-yellow{background:rgba(210,153,34,.12);color:var(--yl);border:1px solid rgba(210,153,34,.3)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <span style="font-size:20px">⚔️</span>
+  <h1>Adversarial Learning <span class="sub">MultiPhishGuard v2.0</span></h1>
+  <a href="/" class="nav-link">← Back to Detector</a>
+</div>
+
+<div class="wrap">
+
+  <!-- Stat row -->
+  <div class="grid4" style="margin-bottom:16px" id="statRow">
+    <div class="stat-card"><div class="stat-val" id="s-cycles">—</div><div class="stat-lbl">Cycles Run</div><div class="stat-sub">Total adversarial cycles</div></div>
+    <div class="stat-card"><div class="stat-val" id="s-rules" style="color:var(--bl)">—</div><div class="stat-lbl">Rules Learned</div><div class="stat-sub">Keywords + URL + sender patterns</div></div>
+    <div class="stat-card"><div class="stat-val" id="s-rate" style="color:var(--gr)">—</div><div class="stat-lbl">Latest Detection Rate</div><div class="stat-sub">% of adversarial emails caught</div></div>
+    <div class="stat-card"><div class="stat-val" id="s-trend" style="color:var(--yl)">—</div><div class="stat-lbl">Trend</div><div class="stat-sub">vs previous cycle</div></div>
+  </div>
+
+  <div class="grid2">
+
+    <!-- LEFT: Run + Progress -->
+    <div>
+      <div class="card">
+        <div class="ctitle">🔄 Run Adversarial Cycle</div>
+        <div style="font-size:13px;color:var(--mu);margin-bottom:14px;line-height:1.6">
+          <span class="tag tag-red">🔴 Red Team</span> transforms your seed email into N evasive variants →
+          <span class="tag tag-blue">🔵 Blue Team</span> tests detection →
+          <span class="tag tag-green">📚 Learn</span> extracts rules from missed variants.
+        </div>
+
+        <!-- Seed Queue Status -->
+        <div id="queuePanel" style="background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:14px;margin-bottom:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div style="font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px">📬 Seed Queue — auto-populated from /detect</div>
+            <button class="btn bs" style="padding:3px 8px;font-size:11px" onclick="loadQueue()">↻</button>
+          </div>
+          <!-- Queue stats row -->
+          <div style="display:flex;gap:10px;margin-bottom:10px">
+            <div style="flex:1;text-align:center;padding:8px;background:var(--s1);border-radius:6px">
+              <div style="font-size:18px;font-weight:700;color:var(--yl)" id="q-pending">—</div>
+              <div style="font-size:11px;color:var(--mu)">Pending</div>
+            </div>
+            <div style="flex:1;text-align:center;padding:8px;background:var(--s1);border-radius:6px">
+              <div style="font-size:18px;font-weight:700;color:var(--gr)" id="q-processed">—</div>
+              <div style="font-size:11px;color:var(--mu)">Processed</div>
+            </div>
+            <div style="flex:1;text-align:center;padding:8px;background:var(--s1);border-radius:6px">
+              <div style="font-size:18px;font-weight:700;color:var(--bl)" id="q-total">—</div>
+              <div style="font-size:11px;color:var(--mu)">Total unique</div>
+            </div>
+          </div>
+          <!-- Queue list -->
+          <div id="queueList" style="max-height:160px;overflow-y:auto">
+            <div style="font-size:12px;color:var(--mu);text-align:center;padding:12px">
+              Analyze phishing emails on the <a href="/" style="color:var(--bl)">detector page</a> — they auto-appear here
+            </div>
+          </div>
+          <!-- Manual add fallback -->
+          <div style="margin-top:8px;display:flex;gap:6px;align-items:center">
+            <button class="btn bs" style="padding:4px 10px;font-size:11px" onclick="addLastEmailToQueue()">+ Add last analyzed email</button>
+            <span style="font-size:11px;color:var(--mu)">if auto-push fails</span>
+          </div>
+          <!-- Next seed preview -->
+          <div id="nextSeedPreview" style="display:none;margin-top:10px;padding:8px 10px;background:rgba(88,166,255,.07);border:1px solid rgba(88,166,255,.2);border-radius:5px">
+            <div style="font-size:11px;color:var(--bl);font-weight:600;margin-bottom:3px">▶ NEXT SEED (will be transformed this cycle):</div>
+            <div style="font-size:12px;color:var(--tx)" id="nextSeedSubject">—</div>
+            <div style="font-size:11px;color:var(--mu)" id="nextSeedSender">—</div>
+          </div>
+        </div>
+
+        <!-- Transform toggles -->
+        <div style="margin-bottom:14px">
+          <div style="font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">🔧 Transform Families (system picks 2–4 per variant)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px" id="transformToggles">
+            <span class="ttog on" data-t="synonym_substitution" onclick="toggleTransform(this)">synonym substitution</span>
+            <span class="ttog on" data-t="sentence_rewriting" onclick="toggleTransform(this)">sentence rewriting</span>
+            <span class="ttog on" data-t="content_modification" onclick="toggleTransform(this)">content modification</span>
+            <span class="ttog on" data-t="homoglyph_replacement" onclick="toggleTransform(this)">homoglyph replacement</span>
+            <span class="ttog on" data-t="tone_modification" onclick="toggleTransform(this)">tone modification</span>
+            <span class="ttog on" data-t="polymorphic_changes" onclick="toggleTransform(this)">polymorphic changes</span>
+          </div>
+          <div style="font-size:11px;color:var(--mu);margin-top:5px">Highlighted red = evaded detector before (auto-weighted higher next cycle)</div>
+        </div>
+
+        <div class="run-area">
+          <div style="font-size:12px;color:var(--mu)">Variants:</div>
+          <input type="number" id="nSamples" value="5" min="1" max="20"/>
+          <button class="btn bp" id="runBtn" onclick="runCycle()">
+            <span id="runBtnIcon">▶</span><span id="runBtnTxt">Run Cycle</span>
+          </button>
+          <button class="btn bs" onclick="loadDashboard()">↻ Refresh</button>
+        </div>
+
+        <div class="progress-wrap" id="stepProgress" style="display:none;margin-top:16px">
+          <div class="step-row"><div class="step-icon" id="st1">🔴</div><div class="step-txt"><div class="step-name">Red Team — variant generation</div><div class="step-desc">Transforming seed email into evasive variants…</div></div><div class="step-time" id="st1t">—</div></div>
+          <div class="step-row"><div class="step-icon wait" id="st2">🔵</div><div class="step-txt"><div class="step-name">Blue Team — pipeline testing</div><div class="step-desc">Running variants through 4 agents + scoring…</div></div><div class="step-time" id="st2t">—</div></div>
+          <div class="step-row"><div class="step-icon wait" id="st3">📚</div><div class="step-txt"><div class="step-name">Rule extraction</div><div class="step-desc">LLM analyzing missed variants → new patterns…</div></div><div class="step-time" id="st3t">—</div></div>
+          <div class="step-row"><div class="step-icon wait" id="st4">💾</div><div class="step-txt"><div class="step-name">Save learned rules</div><div class="step-desc">Updating learned_rules.json → agents reload…</div></div><div class="step-time" id="st4t">—</div></div>
+        </div>
+
+        <div id="liveLogWrap" style="display:none;margin-top:14px">
+          <div style="font-size:11px;color:var(--mu);margin-bottom:6px">Live log:</div>
+          <div class="log" id="liveLog"></div>
+        </div>
+      </div>
+
+      <!-- Detection rate chart -->
+      <div class="card">
+        <div class="ctitle">📈 Detection Rate Over Cycles</div>
+        <div class="chart-wrap">
+          <canvas id="rateChart"></canvas>
+        </div>
+        <div id="noChartData" class="empty" style="display:none">Run at least 2 cycles to see the trend</div>
+      </div>
+
+      <!-- Weight adjustments -->
+      <div class="card">
+        <div class="ctitle">⚖️ Learned Weight Adjustments</div>
+        <div id="weightArea">
+          <div class="empty">No weight adjustments learned yet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Results + Rules -->
+    <div>
+
+      <!-- Latest cycle result -->
+      <div class="card" id="latestCard" style="display:none">
+        <div class="ctitle" style="justify-content:space-between">
+          ✅ Latest Cycle Result
+          <span id="latestCycleNum" class="tag tag-blue">Cycle —</span>
+        </div>
+        <div class="grid2" style="gap:10px;margin-bottom:14px">
+          <div style="text-align:center;padding:12px;background:var(--s2);border-radius:6px">
+            <div style="font-size:22px;font-weight:700;color:var(--gr)" id="lr-detected">—</div>
+            <div style="font-size:12px;color:var(--mu)">Detected</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:var(--s2);border-radius:6px">
+            <div style="font-size:22px;font-weight:700;color:var(--rd)" id="lr-missed">—</div>
+            <div style="font-size:12px;color:var(--mu)">Missed</div>
+          </div>
+        </div>
+        <div style="margin-bottom:12px">
+          <div style="font-size:11px;color:var(--mu);margin-bottom:5px">New rules learned this cycle</div>
+          <div style="font-size:20px;font-weight:700;color:var(--bl)" id="lr-rules">—</div>
+        </div>
+        <div id="latestMisses"></div>
+      </div>
+
+      <!-- All learned rules -->
+      <div class="card">
+        <div class="ctitle" style="justify-content:space-between">
+          📚 All Learned Rules
+          <span id="totalRulesTag" class="tag tag-blue">0 rules</span>
+        </div>
+        <div id="rulesArea"><div class="empty">No rules learned yet — run a cycle first</div></div>
+      </div>
+
+      <!-- Cycle history -->
+      <div class="card">
+        <div class="ctitle">🕐 Cycle History</div>
+        <div id="histArea"><div class="empty">No cycles run yet</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const API = location.origin;
+let dashData = null;
+let chartInstance = null;
+
+// ── Load dashboard ────────────────────────────────────────────────────────
+async function loadDashboard() {
+  try {
+    const r = await fetch(API + '/adversarial/dashboard');
+    if (!r.ok) throw new Error('API error ' + r.status);
+    dashData = await r.json();
+    renderDashboard(dashData);
+    // Queue status embedded in dashboard response
+    if (dashData.seed_queue) renderQueue(dashData.seed_queue);
+  } catch(e) {
+    log('⚠ Could not load dashboard: ' + e.message, 'warn');
+  }
+}
+
+function renderDashboard(d) {
+  const h = d.history || [];
+  const rules = d.rules || {};
+
+  // Stats
+  document.getElementById('s-cycles').textContent = d.total_cycles ?? '0';
+  document.getElementById('s-rules').textContent  = d.total_rules ?? '0';
+  const lr = d.latest_rate;
+  document.getElementById('s-rate').textContent   = lr != null ? Math.round(lr*100)+'%' : '—';
+  document.getElementById('s-rate').style.color   = lr>=0.8?'var(--gr)':lr>=0.5?'var(--yl)':'var(--rd)';
+
+  if (h.length >= 2) {
+    const diff = h[h.length-1].detection_rate - h[h.length-2].detection_rate;
+    const arrow = diff > 0 ? '▲' : diff < 0 ? '▼' : '→';
+    document.getElementById('s-trend').textContent = arrow + ' ' + Math.round(Math.abs(diff)*100) + '%';
+    document.getElementById('s-trend').style.color = diff>0?'var(--gr)':diff<0?'var(--rd)':'var(--mu)';
+  } else {
+    document.getElementById('s-trend').textContent = '—';
+  }
+
+  renderChart(h);
+  renderLatest(h);
+  renderRules(rules);
+  renderHistory(h);
+  renderWeights(rules.weight_adjustments || {});
+  renderDefeatedTransforms(d.defeated_transforms || {});
+}
+
+// ── Chart ─────────────────────────────────────────────────────────────────
+function renderChart(h) {
+  const wrap = document.querySelector('.chart-wrap');
+  const noData = document.getElementById('noChartData');
+  if (h.length < 2) { wrap.style.display='none'; noData.style.display=''; return; }
+  wrap.style.display=''; noData.style.display='none';
+
+  const canvas = document.getElementById('rateChart');
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.parentElement.clientWidth;
+  canvas.height = 160;
+
+  const rates = h.map(c => Math.round(c.detection_rate*100));
+  const labels = h.map(c => 'C'+c.cycle);
+  const W = canvas.width, H = canvas.height;
+  const pad = {t:10,r:10,b:30,l:36};
+  const chartW = W - pad.l - pad.r, chartH = H - pad.t - pad.b;
+
+  ctx.clearRect(0,0,W,H);
+
+  // Grid lines
+  ctx.strokeStyle = '#30363d'; ctx.lineWidth = 1;
+  [0,25,50,75,100].forEach(v => {
+    const y = pad.t + chartH * (1 - v/100);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l+chartW, y); ctx.stroke();
+    ctx.fillStyle = '#8b949e'; ctx.font = '10px sans-serif'; ctx.textAlign='right';
+    ctx.fillText(v+'%', pad.l-4, y+3);
+  });
+
+  // Line
+  const pts = rates.map((r,i) => [pad.l + i*(chartW/(rates.length-1||1)), pad.t + chartH*(1-r/100)]);
+  const grad = ctx.createLinearGradient(0,pad.t,0,pad.t+chartH);
+  grad.addColorStop(0,'rgba(63,185,80,.3)'); grad.addColorStop(1,'rgba(63,185,80,0)');
+
+  if (pts.length > 1) {
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    pts.slice(1).forEach(p => ctx.lineTo(p[0],p[1]));
+    ctx.lineTo(pts[pts.length-1][0], pad.t+chartH);
+    ctx.lineTo(pts[0][0], pad.t+chartH);
+    ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
+
+    ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+    pts.slice(1).forEach(p => ctx.lineTo(p[0],p[1]));
+    ctx.strokeStyle='#3fb950'; ctx.lineWidth=2; ctx.stroke();
+  }
+
+  // Points + labels
+  pts.forEach(([x,y],i) => {
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle='#3fb950'; ctx.fill();
+    ctx.strokeStyle='#0d1117'; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='#e6edf3'; ctx.font='10px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(labels[i], x, H-pad.b+14);
+    ctx.fillText(rates[i]+'%', x, y-8);
+  });
+}
+
+// ── Latest cycle result ───────────────────────────────────────────────────
+function renderLatest(h) {
+  if (!h.length) return;
+  const c = h[h.length-1];
+  document.getElementById('latestCard').style.display = '';
+  document.getElementById('latestCycleNum').textContent = 'Cycle ' + c.cycle;
+  document.getElementById('lr-detected').textContent = c.detected + '/' + c.total;
+  document.getElementById('lr-missed').textContent   = c.missed;
+  document.getElementById('lr-rules').textContent    = '+' + c.new_rules + ' new rules';
+
+  const md = document.getElementById('latestMisses');
+  if (!c.missed_details?.length) { md.innerHTML='<div style="font-size:12px;color:var(--gr)">✅ All samples detected this cycle!</div>'; return; }
+  md.innerHTML = `<div style="font-size:11px;color:var(--mu);margin-bottom:7px">Missed variants (evaded detection):</div>` +
+    c.missed_details.map(m => `
+      <div class="miss-card">
+        <div class="miss-subject">${m.subject||'(no subject)'}</div>
+        ${m.original_subject && m.original_subject !== m.subject ? `<div style="font-size:11px;color:var(--mu);margin-bottom:4px">↳ variant of: "${(m.original_subject||'').slice(0,50)}"</div>` : ''}
+        <div class="miss-meta">
+          ${(m.transforms||[]).map(t=>`<span class="miss-tag miss-evasion">${t.replace(/_/g,' ')}</span>`).join('')}
+          ${!m.transforms?.length && m.evasion ? `<span class="miss-tag miss-evasion">${m.evasion.slice(0,40)}</span>` : ''}
+          <span class="miss-tag miss-score">score: ${(m.score||0).toFixed(2)}</span>
+        </div>
+        <div class="miss-why">💡 ${m.why_hard||m.evasion||'—'}</div>
+      </div>`).join('');
+}
+
+// ── Rules ─────────────────────────────────────────────────────────────────
+function renderRules(rules) {
+  const total = rules.total_rules_learned || 0;
+  document.getElementById('totalRulesTag').textContent = total + ' rules';
+
+  if (!total) {
+    document.getElementById('rulesArea').innerHTML = '<div class="empty">No rules learned yet — run a cycle first</div>';
+    return;
+  }
+
+  const kw  = rules.keywords || [];
+  const url = rules.url_patterns || [];
+  const snd = rules.sender_patterns || [];
+
+  document.getElementById('rulesArea').innerHTML = `
+    <div class="rules-grid">
+      <div class="rule-group">
+        <div class="rg-title">🔤 Keywords (${kw.length})</div>
+        ${kw.length ? kw.map(k=>`<span class="rule-tag kw">${k}</span>`).join('') : '<div class="empty-rules">None yet</div>'}
+      </div>
+      <div class="rule-group">
+        <div class="rg-title">🔗 URL Patterns (${url.length})</div>
+        ${url.length ? url.map(u=>`<span class="rule-tag url">${u}</span>`).join('') : '<div class="empty-rules">None yet</div>'}
+      </div>
+      <div class="rule-group">
+        <div class="rg-title">📧 Sender Patterns (${snd.length})</div>
+        ${snd.length ? snd.map(s=>`<span class="rule-tag sender">${s}</span>`).join('') : '<div class="empty-rules">None yet</div>'}
+      </div>
+    </div>`;
+}
+
+// ── Weight adjustments ────────────────────────────────────────────────────
+function renderWeights(wa) {
+  const agents = ['text','url','metadata','attachment'];
+  const base   = {text:0.4,url:0.3,metadata:0.2,attachment:0.1};
+  const hasAdj = agents.some(a => wa[a] && wa[a] !== 0);
+
+  if (!hasAdj) {
+    document.getElementById('weightArea').innerHTML = '<div class="empty">No weight adjustments yet</div>';
+    return;
+  }
+
+  document.getElementById('weightArea').innerHTML = agents.map(a => {
+    const adj = wa[a] || 0;
+    const base_w = base[a];
+    const new_w = Math.round((base_w + adj) * 100);
+    const pct = Math.abs(adj) * 1000; // scale for display
+    const color = adj > 0 ? 'var(--gr)' : adj < 0 ? 'var(--rd)' : 'var(--mu)';
+    const sign = adj > 0 ? '+' : '';
+    return `<div class="wa-row">
+      <div class="wa-lbl">${a}</div>
+      <div class="wa-bar-wrap">
+        <div class="wa-center"></div>
+        ${adj > 0
+          ? `<div class="wa-bar wa-pos" style="width:${Math.min(pct,50)}%"></div>`
+          : `<div class="wa-bar wa-neg" style="width:${Math.min(pct,50)}%"></div>`}
+      </div>
+      <div class="wa-val" style="color:${color};width:60px;text-align:right">${sign}${(adj*100).toFixed(1)}% → <strong>${new_w}%</strong></div>
+    </div>`;
+  }).join('');
+}
+
+// ── History table ─────────────────────────────────────────────────────────
+function renderHistory(h) {
+  if (!h.length) return;
+  const sorted = [...h].reverse();
+  document.getElementById('histArea').innerHTML = `
+    <table class="ht">
+      <thead><tr><th>#</th><th>Time</th><th>Seed email</th><th>Detection</th><th>New Rules</th></tr></thead>
+      <tbody>${sorted.map(c => {
+        const rateClass = c.detection_rate>=0.8?'rate-high':c.detection_rate>=0.5?'rate-mid':'rate-low';
+        return `<tr>
+          <td><strong>C${c.cycle}</strong></td>
+          <td style="color:var(--mu);white-space:nowrap">${new Date(c.timestamp).toLocaleString().split(',')[1]?.trim()||'—'}</td>
+          <td style="font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${c.seed_subject||'—'}">${(c.seed_subject||'—').slice(0,40)}</td>
+          <td><span class="rate-badge ${rateClass}">${Math.round(c.detection_rate*100)}%</span> ${c.detected}/${c.total}</td>
+          <td style="color:var(--bl)">+${c.new_rules}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>`;
+}
+
+// ── Run cycle ─────────────────────────────────────────────────────────────
+// ── Transform toggles ─────────────────────────────────────────────────────
+function toggleTransform(el) { el.classList.toggle('on'); }
+
+// ── Queue ──────────────────────────────────────────────────────────────────
+async function loadQueue() {
+  try {
+    const r = await fetch(API + '/adversarial/queue');
+    if (!r.ok) return;
+    const q = await r.json();
+    renderQueue(q);
+  } catch(e) { console.warn('loadQueue:', e); }
+}
+
+// Manual add — for emails analyzed on detector page
+// Called from detector page via localStorage bridge OR from queue panel
+async function addLastEmailToQueue() {
+  try {
+    // Try last phishing first, fallback to any last analyzed
+    const raw = localStorage.getItem('last_phishing_email') || localStorage.getItem('last_analyzed_email');
+    if (!raw) {
+      toast('No email cached. Analyze any email on the detector page first.', true);
+      return;
+    }
+    const email = JSON.parse(raw);
+    const r = await fetch(API + '/adversarial/queue/force-add', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(email)
+    });
+    const rawText = await r.text();
+    let d;
+    try { d = JSON.parse(rawText); } catch { throw new Error(rawText.slice(0,200)); }
+    if (!r.ok) throw new Error(d.detail || 'Server error');
+    if (d.added) { toast('✓ Added: ' + (email.subject||'').slice(0,40)); loadQueue(); }
+    else { toast('Already in queue (' + (d.reason||'duplicate') + ')'); loadQueue(); }
+  } catch(e) { toast('Error: ' + e.message, true); }
+}
+
+function renderQueue(q) {
+  document.getElementById('q-pending').textContent   = q.pending;
+  document.getElementById('q-processed').textContent = q.processed;
+  document.getElementById('q-total').textContent     = q.total;
+
+  const list = document.getElementById('queueList');
+  if (!q.queue?.length) {
+    list.innerHTML = `<div style="font-size:12px;color:var(--mu);padding:10px;line-height:1.8">
+      <div style="margin-bottom:6px;font-weight:600;color:var(--tx)">Queue is empty. To populate it:</div>
+      <div>1. Go to <a href="/" style="color:var(--bl)">detector page</a></div>
+      <div>2. Upload a phishing <strong>.eml</strong> file and click <strong>Analyze Email</strong></div>
+      <div>3. If verdict is <span style="color:var(--rd)">phishing</span> → auto-queued here</div>
+      <div style="margin-top:6px;color:var(--yl)">Or click <strong>"+ Add last analyzed email"</strong> below as fallback</div>
+    </div>`;
+    document.getElementById('nextSeedPreview').style.display = 'none';
+    return;
+  }
+
+  // Show queue list
+  list.innerHTML = q.queue.map(e => {
+    const isDone = e.processed;
+    const bg     = isDone ? 'rgba(63,185,80,.06)' : 'rgba(88,166,255,.06)';
+    const border = isDone ? 'rgba(63,185,80,.2)'  : 'rgba(88,166,255,.2)';
+    const icon   = isDone ? '✅' : '⏳';
+    const timeStr = new Date(e.queued_at).toLocaleTimeString();
+    return `<div style="display:flex;align-items:center;gap:8px;padding:7px 8px;margin-bottom:5px;background:${bg};border:1px solid ${border};border-radius:5px">
+      <span style="font-size:13px">${icon}</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.subject||'(no subject)'}</div>
+        <div style="font-size:11px;color:var(--mu)">${e.sender||'—'} · ${timeStr}</div>
+      </div>
+      <span style="font-size:10px;color:var(--mu);font-family:monospace">${e.hash}</span>
+    </div>`;
+  }).join('');
+
+  // Next seed preview — first pending
+  const next = q.queue.find(e => !e.processed);
+  const prev = document.getElementById('nextSeedPreview');
+  if (next) {
+    document.getElementById('nextSeedSubject').textContent = next.subject || '(no subject)';
+    document.getElementById('nextSeedSender').textContent  = next.sender  || '—';
+    prev.style.display = '';
+  } else {
+    prev.style.display = 'none';
+  }
+}
+
+async function runCycle() {
+  const n   = parseInt(document.getElementById('nSamples').value) || 5;
+  const btn = document.getElementById('runBtn');
+
+  btn.disabled = true;
+  document.getElementById('runBtnIcon').innerHTML = '<div class="spin"></div>';
+  document.getElementById('runBtnTxt').textContent = 'Running…';
+  document.getElementById('stepProgress').style.display = '';
+  document.getElementById('liveLogWrap').style.display  = '';
+  document.getElementById('liveLog').innerHTML = '';
+
+  const start = Date.now();
+  setStep(1,'run');
+  log('🔴 Red Team: pulling next seed from queue…', 'info');
+
+  let pollTimer = setInterval(() => {
+    const el = Math.floor((Date.now()-start)/1000);
+    if(el > 5  && el <= 60)  setStep(2,'run');
+    if(el > 60 && el <= 120) setStep(3,'run');
+    if(el > 120)              setStep(4,'run');
+    document.getElementById('st1t').textContent = el+'s';
+  }, 1000);
+
+  try {
+    const r = await fetch(API+'/adversarial/run-cycle', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ n_samples: n })
+    });
+    clearInterval(pollTimer);
+    // Safe parse — server may return plain text on unexpected errors
+    let data;
+    const rawText = await r.text();
+    try { data = JSON.parse(rawText); }
+    catch { throw new Error(rawText.slice(0, 200)); }
+    if (!r.ok) throw new Error(data.detail || data.message || rawText.slice(0,200));
+
+    setStep(1,'done'); setStep(2,'done'); setStep(3,'done'); setStep(4,'done');
+    log(`✅ Cycle ${data.cycle} complete!`, 'ok');
+    log(`   Seed: "${(data.seed_subject||'').slice(0,55)}"`, 'info');
+    log(`   Detected: ${data.detected}/${data.total} (${Math.round(data.detection_rate*100)}%)`, 'ok');
+    log(`   New rules: +${data.new_rules}  Total: ${data.total_rules}`, 'ok');
+    if (data.missed_details?.length) {
+      data.missed_details.forEach(m => {
+        const tf = (m.transforms||[]).join(', ') || m.evasion || '—';
+        log(`   ❌ Missed: "${(m.subject||'').slice(0,50)}"`, 'warn');
+        log(`      transforms: ${tf}`, 'warn');
+        log(`      why: ${m.why_hard||'—'}`, 'warn');
+      });
+    }
+    await loadDashboard();
+    await loadQueue();
+  } catch(e) {
+    clearInterval(pollTimer);
+    setStep(1,'err');
+    log('❌ ' + e.message, 'err');
+    if (e.message.includes('queue is empty')) {
+      log('   → Go to the detector page and analyze a phishing email first', 'warn');
+    }
+  } finally {
+    btn.disabled = false;
+    document.getElementById('runBtnIcon').textContent = '▶';
+    document.getElementById('runBtnTxt').textContent  = 'Run Cycle';
+  }
+}
+
+function setStep(n, state) {
+  const el = document.getElementById('st'+n);
+  if(!el) return;
+  const icons = {1:'🔴',2:'🔵',3:'📚',4:'💾'};
+  el.className = `step-icon ${state}`;
+  el.textContent = state==='done'?'✅':state==='err'?'❌':state==='run'?'⏳':icons[n];
+  if(state==='run') document.getElementById('st'+n+'t').textContent = '…';
+  if(state==='done') document.getElementById('st'+n+'t').textContent = '✓';
+}
+
+function log(msg, type='info') {
+  const el = document.getElementById('liveLog');
+  const cls = {info:'l-info',warn:'l-warn',err:'l-err',ok:'l-ok'}[type]||'l-muted';
+  const line = document.createElement('div');
+  line.className = cls; line.textContent = new Date().toLocaleTimeString()+' '+msg;
+  el.appendChild(line); el.scrollTop = el.scrollHeight;
+}
+
+// ── Defeated transforms highlighter ──────────────────────────────────────
+function renderDefeatedTransforms(dt) {
+  document.querySelectorAll('.ttog').forEach(el => {
+    const t = el.dataset.t;
+    const count = dt[t] || 0;
+    el.classList.toggle('defeated', count > 0);
+    el.title = count > 0 ? `Evaded detector ${count}x — weighted higher` : '';
+  });
+}
+
+// ── Toast ──────────────────────────────────────────────────────────────────
+function toast(msg, isErr=false) {
+  let t = document.getElementById('adv-toast');
+  if(!t){ t=document.createElement('div'); t.id='adv-toast';
+    t.style.cssText='position:fixed;bottom:20px;right:20px;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:10px 16px;font-size:13px;z-index:100;transform:translateY(80px);opacity:0;transition:all .3s;max-width:300px';
+    document.body.appendChild(t); }
+  t.textContent=msg;
+  t.style.borderColor = isErr ? 'rgba(248,81,73,.4)' : 'var(--bd)';
+  t.style.transform='translateY(0)'; t.style.opacity='1';
+  clearTimeout(t._t); t._t=setTimeout(()=>{t.style.transform='translateY(80px)';t.style.opacity='0';},3000);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────
+loadDashboard();
+loadQueue();
+setInterval(loadQueue, 15000); // auto-refresh queue every 15s
+</script>
+</body>
+</html>

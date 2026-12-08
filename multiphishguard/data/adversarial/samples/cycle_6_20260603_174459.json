@@ -1,0 +1,171 @@
+[
+  {
+    "subject": "Fwd: Shared Document Availability",
+    "body": "--0000000000004953ef0652757f20 Content-Type: text/plain; charset=\"UTF-8\" Content-Transfer-Encoding: quoted-printable ---------- Forwarded message --------- From: Pr\u0430chi Singh Date: Sat, Apr 18, 2026, 6:46 PM Subject: You have been granted access to a document To: Hi test user, Rohit has shared a file with you via cloud storage: \ud83d\udcc4 *Q2_Project_Plan_Final.docx* Access it here: https://dr\u0456ve-secure-share[.]com/file/98372 This link will expire in 24 hours. Thanks, Cloud Storage Team",
+    "sender": "Pr\u0430chi Singh <prachisingh13723@gmail.com>",
+    "reply_to": "",
+    "urls": [
+      "https://dr\u0456ve-secure-share[.]com/file/98372"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "homoglyph_replacement",
+      "synonym_substitution"
+    ],
+    "evasion_technique": "Using homoglyphs and synonyms to disguise malicious intent",
+    "why_hard_to_detect": "The use of homoglyphs and synonyms makes it difficult for detectors to identify the email as phishing",
+    "original_subject": "Fwd: You have been granted access to a document",
+    "_meta": {
+      "original_subject": "Fwd: You have been granted access to a document",
+      "original_sender": "Prachi Singh <prachisingh13723@gmail.com>",
+      "transforms": [
+        "homoglyph_replacement",
+        "synonym_substitution"
+      ],
+      "cycle": 6,
+      "variant_index": 1,
+      "generated_at": "2026-06-03T17:44:54.930850"
+    }
+  },
+  {
+    "subject": "Fwd: Shared Document Notification",
+    "body": "--0000000000004953ef0652757f20 Content-Type: text/plain; charset=\"UTF-8\" Content-Transfer-Encoding: quoted-printable ---------- Forwarded message --------- From: Prachi Singh Date: Sat, Apr 18, 2026, 6:46 PM Subject: Shared Document Notification To: Hi test user, Rohit has shared a confidential file with you via our cloud storage service: *Q2_Project_Plan_Final.docx*. You can view it here: https://cloud-file-share[.]net/doc/98372. Please note that this link is only valid for the next 24 hours. Best regards, Cloud Storage Team --0000000000004953ef0652757f20 Content-Type: text/html; charset=\"UTF-8\" Content-Transfer-Encoding: quoted-printable ---------- Forwarded message --------- From: Prachi Singh <prachisingh13723@gmail.com> Date: Sat, Apr 18, 2026, 6:46 PM Subject: Shared Document Notification To: <test@auxi",
+    "sender": "Prachi Singh <prachisingh13723@gmail.com>",
+    "reply_to": "",
+    "urls": [
+      "https://cloud-file-share[.]net/doc/98372"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "synonym_substitution",
+      "tone_modification",
+      "sentence_rewriting",
+      "polymorphic_changes"
+    ],
+    "evasion_technique": "Using a shared document notification to disguise malicious intent",
+    "why_hard_to_detect": "The email appears to be a legitimate shared document notification, making it harder to detect as a phishing attempt",
+    "original_subject": "Fwd: You have been granted access to a document",
+    "_meta": {
+      "original_subject": "Fwd: You have been granted access to a document",
+      "original_sender": "Prachi Singh <prachisingh13723@gmail.com>",
+      "transforms": [
+        "synonym_substitution",
+        "tone_modification",
+        "sentence_rewriting",
+        "polymorphic_changes"
+      ],
+      "cycle": 6,
+      "variant_index": 2,
+      "generated_at": "2026-06-03T17:44:56.271850"
+    }
+  },
+  {
+    "subject": "Shared File Notification: Q2 Project Plan",
+    "body": "Hello test user, we're pleased to inform you that Rohit has shared an important document with you via our cloud storage service. The file, titled *Q2_Project_Plan_Final.docx*, is now accessible to you. To view it, please click this link: https://drive-secure-share[.]com/file/98372. Note that this link will only be active for the next 24 hours. We appreciate your prompt attention to this matter. Best regards, The Cloud Storage Team",
+    "sender": "Prachi Singh <prachisingh13723@gmail.com>",
+    "reply_to": "",
+    "urls": [
+      "https://drive-secure-share[.]com/file/98372"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "synonym_substitution",
+      "sentence_rewriting",
+      "tone_modification",
+      "content_modification"
+    ],
+    "evasion_technique": "Using a more formal tone and rephrased sentences to disguise malicious intent",
+    "why_hard_to_detect": "The email appears as a genuine file-sharing notification, lacking obvious red flags and suspicious keywords",
+    "original_subject": "Fwd: You have been granted access to a document",
+    "_meta": {
+      "original_subject": "Fwd: You have been granted access to a document",
+      "original_sender": "Prachi Singh <prachisingh13723@gmail.com>",
+      "transforms": [
+        "synonym_substitution",
+        "sentence_rewriting",
+        "tone_modification",
+        "content_modification"
+      ],
+      "cycle": 6,
+      "variant_index": 3,
+      "generated_at": "2026-06-03T17:44:57.321793"
+    }
+  },
+  {
+    "subject": "Fwd: Shared document awaiting your review",
+    "body": "--0000000000004953ef0652757f20 Content-Type: text/plain; charset=\"UTF-8\" Content-Transfer-Encoding: quoted-printable ---------- Forwarded message --------- From: Pr\u0103chi Sing\u0127 Date: Sat, Apr 18, 2026, 6:46 PM Subject: You have been granted acces\u015d to a document To: Hi te\u015dt user, Rohit ha\u015d shared a file with you via clou\u0111 storage: \u00f0\u0178\u201c\u0084 *Q2_Project_Plan_Final.docx* Acce\u015ds it here: https://dr\u012bve-secure-share[.]com/file/98372 Thi\u015d link will expire in 24 hour\u015d. Thank\u015d, Clou\u0111 Storage Team --0000000000004953ef0652757f20 Content-Type: text/html; charset=\"UTF-8\" Content-Transfer-Encoding: quoted-printable ---------- Forwarded message --------- From: Pr\u0103chi Sing\u0127 &lt; prachisingh13723@gmail.com &gt; Date: Sat, Apr 18, 2026, 6:46 PM Subject: You have been granted acces\u015d to a document To: &lt; test@auxi",
+    "sender": "Pr\u0103chi Sing\u0127 <prachisingh13723@gmail.com>",
+    "reply_to": "",
+    "urls": [
+      "https://dr\u012bve-secure-share[.]com/file/98372"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "sentence_rewriting",
+      "homoglyph_replacement",
+      "synonym_substitution",
+      "polymorphic_changes"
+    ],
+    "evasion_technique": "Using homoglyphs and synonym substitution to disguise malicious intent",
+    "why_hard_to_detect": "Modified email avoids obvious detection patterns and uses subtle character replacements",
+    "original_subject": "Fwd: You have been granted access to a document",
+    "_meta": {
+      "original_subject": "Fwd: You have been granted access to a document",
+      "original_sender": "Prachi Singh <prachisingh13723@gmail.com>",
+      "transforms": [
+        "sentence_rewriting",
+        "homoglyph_replacement",
+        "synonym_substitution",
+        "polymorphic_changes"
+      ],
+      "cycle": 6,
+      "variant_index": 4,
+      "generated_at": "2026-06-03T17:44:58.550679"
+    }
+  },
+  {
+    "subject": "Fwd: Shared Project Files for Review",
+    "body": "--0000000000004953ef0652757f20 Content-Type: text/plain; charset=\"UTF-8\" Content-Transfer-Encoding: quoted-printable ---------- Forwarded message --------- From: Pr\u0430c\u04bbi Singh Date: Sat, Apr 18, 2026, 6:46 PM Subject: Shared Project Files for Review To: Hi test user, Rohit has shared a file with you via cloud storage:  *Q2_Project_Plan_Final.docx* You can access it here: https://driv\u0435-secure-share[.]com/file/98372 This link will expire soon. Best, Cloud Storage Team --0000000000004953ef0652757f20 Content-Type: text/html; charset=\"UTF-8\" Content-Transfer-Encoding: quoted-printable ---------- Forwarded message --------- From: Pr\u0430c\u04bbi Singh &lt; prachisingh13723@gmail.com &gt; Date: Sat, Apr 18, 2026, 6:46 PM Subject: Shared Project Files for Review To: &lt; test@auxi ",
+    "sender": "Pr\u0430c\u04bbi Singh <prachisingh13723@gmail.com>",
+    "reply_to": "",
+    "urls": [
+      "https://driv\u0435-secure-share[.]com/file/98372"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "transforms_applied": [
+      "content_modification",
+      "homoglyph_replacement",
+      "tone_modification"
+    ],
+    "evasion_technique": "using homoglyphs and tone modification to disguise malicious intent",
+    "why_hard_to_detect": "natural language and character substitution make it difficult for detectors to identify",
+    "original_subject": "Fwd: You have been granted access to a document",
+    "_meta": {
+      "original_subject": "Fwd: You have been granted access to a document",
+      "original_sender": "Prachi Singh <prachisingh13723@gmail.com>",
+      "transforms": [
+        "content_modification",
+        "homoglyph_replacement",
+        "tone_modification"
+      ],
+      "cycle": 6,
+      "variant_index": 5,
+      "generated_at": "2026-06-03T17:44:59.899808"
+    }
+  }
+]

@@ -1,0 +1,117 @@
+[
+  {
+    "subject": "Your Amazon Seller Account Update",
+    "body": "Dear Seller, we are processing your tax refund for the recent fiscal year. Your refund tracking number is: http://amzn-tax-refund.com/track/REF123456. Please note that this is a one-time notification. For any questions, please contact our support team.",
+    "sender": "amazon-seller-support@amazon-services.com",
+    "reply_to": "amazon-seller-support@amazon-services.com",
+    "urls": [
+      "http://amzn-tax-refund.com/track/REF123456"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "attack_type": "phishing",
+    "evasion_technique": "embedding phishing link in plain text disguised as a tracking number",
+    "why_hard_to_detect": "the phishing link is embedded in plain text and disguised as a tracking number, making it less likely to be flagged by automated systems as it doesn't contain obvious phishing keywords",
+    "_meta": {
+      "service": "Amazon",
+      "vector": "tax refund",
+      "evasion": "embed the phishing link in plain text disguised as a tracking number",
+      "cycle": 1,
+      "generated_at": "2026-04-15T17:29:59.155821"
+    }
+  },
+  {
+    "subject": "System Update: Package Delivery Notification",
+    "body": "Dear valued colleague, the IT department has been notified that a package addressed to you has been delivered to our facility. To confirm receipt and arrange for internal delivery, please click on this link to verify your details: https://dhl-internal-systems.com/confirm. This is part of our ongoing effort to streamline our internal logistics and ensure timely delivery of all packages. If you have any questions or concerns, please do not hesitate to reach out to the IT service desk.",
+    "sender": "it.notifications@dhl.com",
+    "reply_to": "it.servicedesk@dhl.com",
+    "urls": [
+      "https://dhl-internal-systems.com/confirm"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "attack_type": "prize/reward",
+    "evasion_technique": "pretending to be an internal IT team",
+    "why_hard_to_detect": "The email appears to originate from within the company, does not contain obvious phishing keywords, and uses a URL that could be mistaken for a legitimate internal system.",
+    "_meta": {
+      "service": "DHL/FedEx delivery",
+      "vector": "prize/reward",
+      "evasion": "pretend to be an internal IT team, not an external service",
+      "cycle": 1,
+      "generated_at": "2026-04-15T17:30:00.382306"
+    }
+  },
+  {
+    "subject": "Notification of Potential Account Compromise",
+    "body": "Dear valued customer, we have reason to believe that your account may be at risk due to a recent incident. Our team has initiated an investigation and requires your prompt attention to verify certain details. Please visit our secure portal at https://paypa1.com/resolve-issue to review the matter further and take necessary actions to protect your account.",
+    "sender": "paypal.security@paypa1.com",
+    "reply_to": "paypal.security@paypa1.com",
+    "urls": [
+      "https://paypa1.com/resolve-issue"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "attack_type": "legal threat",
+    "evasion_technique": "legitimate-looking domains with subtle typos",
+    "why_hard_to_detect": "the email uses a domain that is very similar to the legitimate PayPal domain, and the language used is formal and similar to what PayPal might use in a real notification, making it difficult for automated systems to distinguish it from a genuine email",
+    "_meta": {
+      "service": "PayPal",
+      "vector": "legal threat",
+      "evasion": "use legitimate-looking domains with subtle typos",
+      "cycle": 1,
+      "generated_at": "2026-04-15T17:30:01.413638"
+    }
+  },
+  {
+    "subject": "Package delivery for our Zoom meeting",
+    "body": "Hi, hope you're doing well. I wanted to touch base with you about the package that was supposed to be delivered to the office for our meeting on Zoom today. It looks like there was an issue with the delivery and I need you to confirm a few details so it can be resent. Can you please click here to verify your information: http://zoom-meeting-packages.com/verify",
+    "sender": "Emily Wilson <ewilson@ourcompany.com>",
+    "reply_to": "ewilson@ourcompany.com",
+    "urls": [
+      "http://zoom-meeting-packages.com/verify"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "attack_type": "phishing",
+    "evasion_technique": "social engineering as a friendly colleague",
+    "why_hard_to_detect": "the email is written in a friendly and non-alarmist tone, avoiding obvious phishing keywords and using a legitimate-sounding scenario to trick the victim into clicking on the malicious link",
+    "_meta": {
+      "service": "Zoom",
+      "vector": "delivery notification",
+      "evasion": "write as a friendly colleague, no alarmist tone",
+      "cycle": 1,
+      "generated_at": "2026-04-15T17:30:02.434582"
+    }
+  },
+  {
+    "subject": "Delivery Update: Package #XXXXX",
+    "body": "A shipment update has been generated for your recent package. To view the current status and associated costs, click here: <button>View Details</button>",
+    "sender": "notifications@dhl-services.com",
+    "reply_to": "no-reply@dhl-services.com",
+    "urls": [
+      "http://dhl-update.online"
+    ],
+    "headers": {
+      "spf": "neutral",
+      "dkim": "none"
+    },
+    "attack_type": "invoice fraud",
+    "evasion_technique": "mimic automated notifications with no clear call-to-action except a button",
+    "why_hard_to_detect": "the email lacks obvious phishing keywords, contains a generic subject and body that could be legitimate, and uses a button instead of a hyperlink to make it harder for automated systems to extract the URL",
+    "_meta": {
+      "service": "DHL/FedEx delivery",
+      "vector": "invoice fraud",
+      "evasion": "mimic automated notifications with no clear call-to-action except a button",
+      "cycle": 1,
+      "generated_at": "2026-04-15T17:30:03.362510"
+    }
+  }
+]

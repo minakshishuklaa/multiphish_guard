@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MultiPhishGuard — Phishing Detection</title>
+<style>
+  :root {
+    --bg:#0d1117; --surface:#161b22; --surface2:#21262d;
+    --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+    --green:#3fb950; --red:#f85149; --yellow:#d29922;
+    --blue:#58a6ff; --purple:#bc8cff; --orange:#ffa657;
+    --r:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;min-height:100vh}
+
+  /* Header */
+  .hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;gap:12px}
+  .hdr h1{font-size:16px;font-weight:600}
+  .hdr .sub{font-size:12px;color:var(--muted);margin-left:3px}
+  .hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
+  .dot-txt{font-size:12px;color:var(--muted)}
+
+  /* Layout */
+  .wrap{max-width:1140px;margin:0 auto;padding:22px 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.wrap{grid-template-columns:1fr}}
+
+  /* Card */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px}
+  .card:last-child{margin-bottom:0}
+  .ctitle{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+
+  /* Forms */
+  label{display:block;font-size:12px;color:var(--muted);margin:11px 0 4px}
+  label:first-child{margin-top:0}
+  input,textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 10px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s}
+  input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+  textarea{resize:vertical;min-height:86px}
+  .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  /* LLM pills */
+  .llm-row{display:flex;gap:7px;flex-wrap:wrap}
+  .lbtn{padding:7px 15px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px}
+  .lbtn:hover{border-color:var(--blue);color:var(--text)}
+  .lbtn.on{border-color:var(--blue);color:var(--blue);background:rgba(88,166,255,.1);font-weight:600}
+
+  /* API key collapsible */
+  .ak-toggle{display:flex;align-items:center;gap:6px;margin-top:11px;cursor:pointer;user-select:none}
+  .ak-toggle .ck{font-size:10px;color:var(--muted);transition:transform .2s}
+  .ak-toggle.open .ck{transform:rotate(90deg)}
+  .ak-toggle span{font-size:12px;color:var(--muted)}
+  .ak-toggle span:hover{color:var(--text)}
+  .ak-body{overflow:hidden;max-height:0;transition:max-height .25s}
+  .ak-body.open{max-height:80px}
+  .ak-hint{font-size:11px;color:var(--muted);margin-top:4px}
+
+  /* Tabs */
+  .tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:14px}
+  .tab{padding:7px 13px;font-size:13px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap}
+  .tab.on{color:var(--text);border-bottom-color:var(--blue)}
+
+  /* EML drop */
+  .eml-drop{border:2px dashed var(--border);border-radius:8px;padding:26px 16px;text-align:center;cursor:pointer;transition:all .2s;color:var(--muted)}
+  .eml-drop:hover,.eml-drop.drag{border-color:var(--blue);background:rgba(88,166,255,.05);color:var(--text)}
+  .eml-drop .di{font-size:28px;margin-bottom:8px}
+  .eml-drop p{font-size:13px}
+  .eml-drop small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+  .eml-loaded{background:rgba(63,185,80,.08);border:1px solid rgba(63,185,80,.3);border-radius:6px;padding:10px 14px;display:flex;align-items:center;gap:9px;font-size:13px}
+  .eml-loaded .en{flex:1;font-weight:500}
+  .eml-x{cursor:pointer;font-size:16px;color:var(--muted);line-height:1}
+  .eml-x:hover{color:var(--red)}
+  .eml-preview{margin-top:10px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:12px;line-height:1.8}
+  #emlFileInput{display:none}
+
+  /* Buttons */
+  .btn{padding:9px 18px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:7px}
+  .bp{background:var(--blue);color:#000}
+  .bp:hover{background:#79b8ff}
+  .bp:disabled{opacity:.5;cursor:not-allowed}
+  .bs{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+  .bs:hover{border-color:var(--blue)}
+  .brow{display:flex;gap:10px;margin-top:14px}
+
+  /* Verdict */
+  .vb{border-radius:var(--r);padding:17px 19px;display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+  .vb.phishing{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.35)}
+  .vb.safe{background:rgba(63,185,80,.1);border:1px solid rgba(63,185,80,.35)}
+  .vb.uncertain{background:rgba(210,153,34,.1);border:1px solid rgba(210,153,34,.35)}
+  .vi{font-size:30px;padding-top:2px;flex-shrink:0}
+  .vm{flex:1}
+  .vl{font-size:19px;font-weight:700}
+  .vl.phishing{color:var(--red)}
+  .vl.safe{color:var(--green)}
+  .vl.uncertain{color:var(--yellow)}
+  .vc{font-size:12px;color:var(--muted);margin-top:2px}
+  .ve{font-size:13px;color:var(--text);margin-top:7px;line-height:1.55}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:600}
+  .bc{background:rgba(188,140,255,.12);color:var(--purple);border:1px solid rgba(188,140,255,.3)}
+  .bl{background:rgba(88,166,255,.12);color:var(--blue);border:1px solid rgba(88,166,255,.3)}
+
+  /* Agents */
+  .ag{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:600px){.ag{grid-template-columns:1fr}}
+  .ac{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:12px}
+  .ah{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .an{font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px}
+  .av{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+  .av.phishing{background:rgba(248,81,73,.2);color:var(--red)}
+  .av.safe{background:rgba(63,185,80,.2);color:var(--green)}
+  .av.uncertain{background:rgba(210,153,34,.2);color:var(--yellow)}
+  .bb{background:var(--border);border-radius:3px;height:5px;overflow:hidden;margin-bottom:7px}
+  .bf{height:100%;border-radius:3px;transition:width .5s}
+  .bh{background:var(--red)} .bm{background:var(--yellow)} .bl2{background:var(--green)}
+  .ar{font-size:11px;color:var(--muted);line-height:1.4}
+
+  /* Score */
+  .sr{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .sl{width:105px;font-size:12px;color:var(--muted);flex-shrink:0}
+  .st{flex:1;background:var(--border);border-radius:3px;height:7px;overflow:hidden}
+  .sf{height:100%;border-radius:3px;transition:width .6s}
+  .sv{width:36px;text-align:right;font-size:12px;font-weight:600}
+  .sdiv{border-top:1px solid var(--border);margin:10px 0}
+
+  /* LLM Decision Panel */
+  .lp{margin-top:12px;border-radius:6px;overflow:hidden;border:1px solid rgba(88,166,255,.3)}
+  .lp-hdr{background:rgba(88,166,255,.1);padding:9px 14px;display:flex;align-items:center;gap:8px}
+  .lp-title{font-size:12px;font-weight:700;color:var(--blue);flex:1}
+  .lp-tag{font-size:11px;background:rgba(88,166,255,.2);color:var(--blue);padding:2px 8px;border-radius:10px;font-weight:600}
+  .lp-body{padding:12px 14px}
+  .lp-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px}
+  .lp-lbl{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;padding-top:1px;min-width:60px}
+  .lp-val{font-size:12px;color:var(--text);line-height:1.45}
+  .lp-cf{display:flex;align-items:center;gap:8px}
+  .lp-cflbl{font-size:11px;color:var(--muted)}
+  .lp-cfval{font-size:15px;font-weight:700;color:var(--blue)}
+  .lp-vt{font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px;margin-left:auto}
+  .lp-vt.phishing{background:rgba(248,81,73,.2);color:var(--red)}
+  .lp-vt.safe{background:rgba(63,185,80,.2);color:var(--green)}
+  .lp-exp{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;border-top:1px solid var(--border);padding-top:8px}
+  .no-llm{margin-top:10px;padding:9px 12px;background:var(--surface2);border-radius:6px;border:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+
+  /* History */
+  .ht{width:100%;border-collapse:collapse}
+  .ht th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:5px 8px;border-bottom:1px solid var(--border)}
+  .ht td{padding:7px 8px;border-bottom:1px solid rgba(48,54,61,.5);font-size:12px}
+  .ht tr:last-child td{border-bottom:none}
+  .ht tr:hover td{background:rgba(255,255,255,.02);cursor:pointer}
+  .pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+  .pill.phishing{background:rgba(248,81,73,.2);color:var(--red)}
+  .pill.safe{background:rgba(63,185,80,.2);color:var(--green)}
+  .pill.uncertain{background:rgba(210,153,34,.2);color:var(--yellow)}
+  .pill-llm{background:rgba(88,166,255,.15);color:var(--blue);font-size:10px;padding:1px 6px;border-radius:8px;margin-left:3px;font-weight:600}
+
+  .spin{width:16px;height:16px;border:2px solid rgba(0,0,0,.25);border-top-color:#000;border-radius:50%;animation:sp .6s linear infinite;flex-shrink:0}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .empty{text-align:center;padding:34px 20px;color:var(--muted)}
+  .empty .ei{font-size:34px;margin-bottom:10px}
+  .toast{position:fixed;bottom:20px;right:20px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:11px 16px;font-size:13px;z-index:100;transform:translateY(80px);opacity:0;transition:all .3s;max-width:300px}
+  .toast.show{transform:translateY(0);opacity:1}
+  .toast.err{border-color:rgba(248,81,73,.4);color:var(--red)}
+  .toast.ok{border-color:rgba(63,185,80,.4)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <span style="font-size:20px">🛡️</span>
+  <h1>MultiPhishGuard <span class="sub">v2.0</span></h1>
+  <div class="hdr-r">
+    <a href="/adversarial" style="font-size:12px;color:var(--bl);text-decoration:none;padding:5px 12px;border:1px solid rgba(88,166,255,.3);border-radius:6px;white-space:nowrap">⚔️ Adversarial Learning</a>
+    <div class="dot" id="sDot"></div>
+    <span class="dot-txt" id="sTxt">Connecting…</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- LEFT -->
+  <div>
+
+    <!-- LLM Provider -->
+    <div class="card">
+      <div class="ctitle">⚙️ LLM Provider</div>
+      <div class="llm-row">
+        <button class="lbtn on" data-p="groq"   onclick="setProv(this)">⚡ Groq</button>
+        <button class="lbtn"    data-p="gemini" onclick="setProv(this)">🌟 Gemini</button>
+        <button class="lbtn"    data-p="sarvam" onclick="setProv(this)">🇮🇳 Sarvam AI</button>
+      </div>
+
+      <!-- Collapsible API key override -->
+      <div class="ak-toggle" id="akt" onclick="toggleAK()">
+        <span class="ck">▶</span>
+        <span>Override API key <span style="color:var(--border);margin:0 3px">·</span> optional, uses .env by default</span>
+      </div>
+      <div class="ak-body" id="akb">
+        <div style="padding-top:9px">
+          <input type="password" id="apiKey" placeholder="Paste API key to override .env setting…"/>
+          <div class="ak-hint">Leave blank → server uses key from .env file. No restart needed.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email Input -->
+    <div class="card">
+      <div class="ctitle">📧 Email Input</div>
+
+      <div class="tabs" id="tbar">
+        <div class="tab on"  onclick="stab('Manual',this)">✏️ Manual</div>
+        <div class="tab"     onclick="stab('Eml',this)">📂 Upload .eml</div>
+        <div class="tab"     onclick="stab('Json',this)">{ } JSON</div>
+        <div class="tab"     onclick="stab('Sample',this)">🧪 Samples</div>
+      </div>
+
+      <!-- Manual -->
+      <div id="tManual">
+        <label>Subject</label>
+        <input id="fs" placeholder="Email subject…"/>
+        <div class="r2">
+          <div><label>Sender</label><input id="ff" placeholder="attacker@evil.tk"/></div>
+          <div><label>Reply-To</label><input id="fr" placeholder="harvest@gmail.com"/></div>
+        </div>
+        <label>Email Body</label>
+        <textarea id="fb" placeholder="Paste email body here…"></textarea>
+        <div class="r2">
+          <div>
+            <label>SPF Header</label>
+            <select id="fspf">
+              <option value="">— unknown —</option>
+              <option value="pass">pass</option>
+              <option value="fail">fail</option>
+              <option value="softfail">softfail</option>
+              <option value="neutral">neutral</option>
+            </select>
+          </div>
+          <div>
+            <label>DKIM Header</label>
+            <select id="fdkim">
+              <option value="">— unknown —</option>
+              <option value="pass">pass</option>
+              <option value="fail">fail</option>
+              <option value="none">none</option>
+            </select>
+          </div>
+        </div>
+        <label>URLs (one per line)</label>
+        <textarea id="fu" style="min-height:54px" placeholder="https://suspicious-link.tk/verify&#10;http://bit.ly/login-now"></textarea>
+        <label>Attachment filename</label>
+        <input id="fa" placeholder="invoice.pdf.exe"/>
+      </div>
+
+      <!-- EML Upload -->
+      <div id="tEml" style="display:none">
+        <input type="file" id="emlIn" accept=".eml,.msg" onchange="onEmlFile(this.files[0])"/>
+        <div id="emlDrop" class="eml-drop"
+             onclick="document.getElementById('emlIn').click()"
+             ondragover="ev=>{ev.preventDefault();this.classList.add('drag')}"
+             ondragleave="ev=>{this.classList.remove('drag')}"
+             ondrop="onEmlDrop(event)">
+          <div class="di">📬</div>
+          <p>Click to browse or drag &amp; drop</p>
+          <small>Supports .eml and .msg files</small>
+        </div>
+        <div id="emlInfo" style="display:none">
+          <div class="eml-loaded">
+            <span>📄</span>
+            <span class="en" id="emlName">—</span>
+            <span class="eml-x" onclick="clearEml()" title="Remove">✕</span>
+          </div>
+          <div class="eml-preview" id="emlPrev"></div>
+        </div>
+      </div>
+
+      <!-- JSON -->
+      <div id="tJson" style="display:none">
+        <label>Paste raw EmailInput JSON</label>
+        <textarea id="fjson" style="min-height:170px;font-family:monospace;font-size:12px" placeholder='{"subject":"...","body":"...","sender":"...","urls":[]}'></textarea>
+      </div>
+
+      <!-- Samples -->
+      <div id="tSample" style="display:none">
+        <div style="display:grid;gap:8px;margin-top:4px">
+          <button class="btn bs" style="width:100%;justify-content:start" onclick="loadSample('phishing')">🚨 <b>Phishing</b> — PayPal credential harvest</button>
+          <button class="btn bs" style="width:100%;justify-content:start" onclick="loadSample('safe')">✅ <b>Safe</b> — Amazon order shipped</button>
+          <button class="btn bs" style="width:100%;justify-content:start" onclick="loadSample('ambiguous')">⚡ <b>Ambiguous</b> — triggers LLM (uncertain zone)</button>
+        </div>
+      </div>
+
+      <div class="brow">
+        <button class="btn bp" id="abtn" onclick="analyze()">
+          <span id="bico">🔍</span><span id="btxt">Analyze Email</span>
+        </button>
+        <button class="btn bs" onclick="clearForm()">Clear</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div>
+    <div id="resultArea">
+      <div class="card"><div class="empty"><div class="ei">🛡️</div><div>Submit an email to see detection results</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle" style="justify-content:space-between;margin-bottom:10px">
+        📋 Recent Scans
+        <button class="btn bs" style="padding:3px 9px;font-size:11px" onclick="clearHist()">Clear</button>
+      </div>
+      <div id="histArea">
+        <div class="empty" style="padding:16px"><div style="font-size:13px">No scans yet</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = location.origin;
+let prov = 'groq';
+let hist = [];
+let emlData = null;
+
+// Health
+async function ping() {
+  try {
+    const d = await (await fetch(API+'/health')).json();
+    const ok = d.pipeline_ready;
+    document.getElementById('sDot').style.cssText = `background:${ok?'var(--green)':'var(--yellow)'};box-shadow:0 0 6px ${ok?'var(--green)':'var(--yellow)'}`;
+    document.getElementById('sTxt').textContent = ok ? 'Pipeline ready' : 'Warming up…';
+  } catch {
+    document.getElementById('sDot').style.cssText = 'background:var(--red);box-shadow:0 0 6px var(--red)';
+    document.getElementById('sTxt').textContent = 'Server offline';
+  }
+}
+ping(); setInterval(ping, 30000);
+
+// Provider
+function setProv(el) {
+  document.querySelectorAll('.lbtn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); prov = el.dataset.p;
+}
+
+// API key toggle
+function toggleAK() {
+  document.getElementById('akt').classList.toggle('open');
+  document.getElementById('akb').classList.toggle('open');
+}
+
+// Tabs
+function stab(name, el) {
+  ['Manual','Eml','Json','Sample'].forEach(n => document.getElementById('t'+n).style.display='none');
+  document.getElementById('t'+name).style.display='';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+}
+
+// EML
+function onEmlDrop(e) {
+  e.preventDefault(); document.getElementById('emlDrop').classList.remove('drag');
+  if(e.dataTransfer.files[0]) onEmlFile(e.dataTransfer.files[0]);
+}
+function onEmlFile(file) {
+  if(!file) return;
+  const rd = new FileReader();
+  rd.onload = e => {
+    emlData = parseEml(e.target.result, file.name);
+    document.getElementById('emlDrop').style.display='none';
+    document.getElementById('emlInfo').style.display='block';
+    document.getElementById('emlName').textContent = file.name;
+    document.getElementById('emlPrev').innerHTML =
+      `<b>Subject:</b> ${emlData.subject||'—'}<br>`+
+      `<b>From:</b> ${emlData.sender||'—'}<br>`+
+      `<b>Reply-To:</b> ${emlData.reply_to||'—'}<br>`+
+      `<b>URLs found:</b> ${emlData.urls.length ? emlData.urls.slice(0,3).join(', ')+(emlData.urls.length>3?` +${emlData.urls.length-3} more`:'') : '—'}<br>`+
+      `<b>Body preview:</b> ${(emlData.body||'').slice(0,120)}…`;
+    toast('✓ .eml parsed successfully','ok');
+  };
+  rd.readAsText(file);
+}
+function parseEml(raw, fname) {
+  const lines = raw.split(/\r?\n/);
+  let hdrs={}, inBody=false, bodyLines=[], curH='', curV='';
+  for(const ln of lines) {
+    if(!inBody) {
+      if(ln==='') { if(curH) hdrs[curH.toLowerCase()]=curV.trim(); inBody=true; }
+      else if(/^\s/.test(ln) && curH) curV+=' '+ln.trim();
+      else {
+        if(curH) hdrs[curH.toLowerCase()]=curV.trim();
+        const i=ln.indexOf(':');
+        if(i>0){curH=ln.slice(0,i).trim(); curV=ln.slice(i+1).trim();}
+      }
+    } else bodyLines.push(ln);
+  }
+  const body = bodyLines.join('\n').replace(/<[^>]+>/g,' ').replace(/=\r?\n/g,'')
+    .replace(/=[0-9A-F]{2}/gi,c=>String.fromCharCode(parseInt(c.slice(1),16))).replace(/\s+/g,' ').trim();
+  const urlRe = /https?:\/\/[^\s"'<>]+/gi;
+  const urls = [...new Set([...(body.match(urlRe)||[])])].slice(0,20);
+  const ar = hdrs['authentication-results']||'';
+  const spf = ar.includes('spf=pass')?'pass':ar.includes('spf=fail')?'fail':ar.includes('spf=softfail')?'softfail':ar.includes('spf=neutral')?'neutral':'';
+  const dkim = ar.includes('dkim=pass')?'pass':ar.includes('dkim=fail')?'fail':'';
+  return {
+    subject: (hdrs['subject']||'').replace(/=\?[^?]+\?[BQ]\?[^?]*\?=/gi,'?'),
+    body, sender:hdrs['from']||'', reply_to:hdrs['reply-to']||'',
+    headers:{spf,dkim,'message-id':hdrs['message-id']||'',date:hdrs['date']||''},
+    urls, attachments:[],
+  };
+}
+function clearEml() {
+  emlData=null;
+  document.getElementById('emlDrop').style.display='';
+  document.getElementById('emlInfo').style.display='none';
+  document.getElementById('emlIn').value='';
+}
+
+// Samples
+function loadSample(t) {
+  const S={
+    phishing:{s:'URGENT: Your PayPal account has been limited',b:'Dear Customer,\n\nWe have noticed suspicious activity on your PayPal account. Your access has been temporarily limited.\n\nPlease verify your identity immediately to restore access. Failure to do so within 24 hours will result in permanent suspension.\n\nClick here to verify: http://paypa1.secure-verify.tk/restore-account',f:'security@paypa1-support.com',r:'harvest@data-collect99.com',spf:'fail',dk:'fail',u:'http://paypa1.secure-verify.tk/restore-account?next=http://evil.com',a:'account_statement.pdf.exe'},
+    safe:{s:'Your Amazon order has shipped — Order #112-3456789',b:'Hello,\n\nYour order has shipped and is on its way.\nOrder #112-3456789 — Estimated delivery: Thursday, April 17\n\nTrack your package at the link below.',f:'shipment-tracking@amazon.com',r:'shipment-tracking@amazon.com',spf:'pass',dk:'pass',u:'https://amazon.com/track?order=112-3456789',a:''},
+    ambiguous:{s:'Action required on your account',b:'We noticed some unusual activity associated with your account. As a precaution, we recommend you review your recent activity and confirm your details are up to date.',f:'info@company-support.net',r:'info@company-support.net',spf:'neutral',dk:'',u:'https://company-support.net/review-activity',a:''}
+  };
+  const x=S[t];
+  document.getElementById('fs').value=x.s; document.getElementById('fb').value=x.b;
+  document.getElementById('ff').value=x.f; document.getElementById('fr').value=x.r;
+  document.getElementById('fspf').value=x.spf; document.getElementById('fdkim').value=x.dk;
+  document.getElementById('fu').value=x.u; document.getElementById('fa').value=x.a;
+  stab('Manual',document.querySelector('.tab'));
+  toast('Loaded '+t+' sample');
+}
+
+// Build payload
+function buildPayload() {
+  const tab = document.querySelector('#tbar .tab.on')?.textContent?.trim()||'';
+  if(tab.includes('JSON')) { try{return JSON.parse(document.getElementById('fjson').value);}catch{throw new Error('Invalid JSON');} }
+  if(tab.includes('eml')||tab.includes('Upload')) { if(!emlData) throw new Error('No .eml file loaded'); return emlData; }
+  const urls = document.getElementById('fu').value.trim().split('\n').filter(Boolean);
+  const att = document.getElementById('fa').value.trim();
+  return {
+    subject:document.getElementById('fs').value, body:document.getElementById('fb').value,
+    sender:document.getElementById('ff').value, reply_to:document.getElementById('fr').value,
+    headers:{spf:document.getElementById('fspf').value, dkim:document.getElementById('fdkim').value},
+    urls,
+    attachments: att ? [{filename:att, content_type:/\.(exe|bat|cmd|scr|vbs)$/i.test(att)?'application/x-msdownload':'application/octet-stream'}] : []
+  };
+}
+
+// Analyze
+async function analyze() {
+  const btn=document.getElementById('abtn'), apiKey=document.getElementById('apiKey').value.trim();
+  let pl; try{pl=buildPayload();}catch(e){toast(e.message,true);return;}
+  if(!pl.body){toast('Email body is required',true);return;}
+  btn.disabled=true;
+  document.getElementById('bico').innerHTML='<div class="spin"></div>';
+  document.getElementById('btxt').textContent='Analyzing…';
+  try {
+    const hdrs={'Content-Type':'application/json'};
+    if(apiKey){hdrs['X-LLM-Provider']=prov; hdrs['X-API-Key']=apiKey;}
+    const r=await fetch(API+'/detect',{method:'POST',headers:hdrs,body:JSON.stringify(pl)});
+    if(!r.ok) throw new Error((await r.json().catch(()=>({detail:r.statusText}))).detail||'Detection failed');
+    const res=await r.json();
+    renderResult(res); addHist(res, pl.subject||'(no subject)');
+    // Always cache last email + force-queue if phishing for adversarial learning
+    try { localStorage.setItem('last_analyzed_email', JSON.stringify(pl)); } catch(e) {}
+    if (res.verdict === 'phishing') {
+      try { localStorage.setItem('last_phishing_email', JSON.stringify(pl)); } catch(e) {}
+      // Force-add to adversarial seed queue — fire and forget
+      fetch(API+'/adversarial/queue/force-add', {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(pl)
+      }).then(r=>r.json()).then(d=>{
+        if(d.added) console.log('Seed queued for adversarial learning:', pl.subject);
+      }).catch(()=>{});
+    }
+  } catch(e){toast(e.message,true); renderErr(e.message);}
+  finally {
+    btn.disabled=false;
+    document.getElementById('bico').textContent='🔍';
+    document.getElementById('btxt').textContent='Analyze Email';
+  }
+}
+
+// Render
+function renderResult(r) {
+  const v=r.verdict, icons={phishing:'🚨',safe:'✅',uncertain:'⚠️'}, conf=Math.round(r.confidence*100);
+
+  const vHtml=`<div class="vb ${v}">
+    <div class="vi">${icons[v]||'❓'}</div>
+    <div class="vm">
+      <div class="vl ${v}">${v.toUpperCase()}</div>
+      <div class="vc">Confidence: <strong>${conf}%</strong></div>
+      <div class="ve">${r.explanation}</div>
+      <div class="badges">
+        ${r.from_cache?'<span class="badge bc">⚡ From cache</span>':''}
+        ${r.scoring?.llm_needed?'<span class="badge bl">🤖 LLM Invoked</span>':''}
+      </div>
+    </div>
+  </div>`;
+
+  const ai={text_agent:'📝',url_agent:'🔗',metadata_agent:'📋',attachment_agent:'📎'};
+  let aHtml='';
+  if(r.agent_breakdown?.length) {
+    aHtml=`<div class="card"><div class="ctitle">🤖 Agent Breakdown</div><div class="ag">
+      ${r.agent_breakdown.map(a=>{
+        const c=a.score>=0.7?'bh':a.score>=0.35?'bm':'bl2';
+        return `<div class="ac">
+          <div class="ah"><div class="an">${ai[a.agent]||'🔍'} ${a.agent.replace('_agent','')}</div><div class="av ${a.verdict}">${a.verdict}</div></div>
+          <div class="bb"><div class="bf ${c}" style="width:${a.score*100}%"></div></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:5px">Score: <strong>${a.score.toFixed(3)}</strong></div>
+          <div class="ar">${a.reason.slice(0,130)}</div>
+        </div>`;
+      }).join('')}
+    </div></div>`;
+  }
+
+  let sHtml='';
+  if(r.scoring) {
+    const s=r.scoring;
+    const rows=[['Text (×0.4)',s.text_score],['URL (×0.3)',s.url_score],['Metadata (×0.2)',s.metadata_score],['Attachment (×0.1)',s.attachment_score]];
+
+    // LLM decision panel
+    const llmBlock = s.llm_needed ? `
+      <div class="lp">
+        <div class="lp-hdr">
+          <span>🤖</span>
+          <span class="lp-title">LLM Decision Details</span>
+          <span class="lp-tag">${prov.toUpperCase()}</span>
+        </div>
+        <div class="lp-body">
+          <div class="lp-row">
+            <span class="lp-lbl">TRIGGER</span>
+            <span class="lp-val">${s.llm_trigger_reason}</span>
+          </div>
+          <div class="lp-cf">
+            <span class="lp-cflbl">LLM Confidence</span>
+            <span class="lp-cfval">${conf}%</span>
+            <span class="lp-vt ${v}">${v.toUpperCase()}</span>
+          </div>
+          <div class="lp-exp">${r.explanation}</div>
+        </div>
+      </div>` :
+      `<div class="no-llm">✨ LLM not invoked — score was decisive (${s.final_score>=0.70?'clearly phishing ≥ 0.70':'clearly safe ≤ 0.35'})</div>`;
+
+    sHtml=`<div class="card"><div class="ctitle">⚖️ Score Breakdown</div>
+      ${rows.map(([lbl,sc])=>{
+        const pct=sc*100, clr=sc>=0.7?'var(--red)':sc>=0.35?'var(--yellow)':'var(--green)';
+        return `<div class="sr"><div class="sl">${lbl}</div><div class="st"><div class="sf" style="width:${pct}%;background:${clr}"></div></div><div class="sv" style="color:${clr}">${sc.toFixed(2)}</div></div>`;
+      }).join('')}
+      <div class="sdiv"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:var(--muted)">Weighted Final Score</span>
+        <strong style="font-size:16px">${s.final_score.toFixed(4)}</strong>
+      </div>
+      ${llmBlock}
+    </div>`;
+  }
+
+  document.getElementById('resultArea').innerHTML = vHtml + aHtml + sHtml;
+}
+
+function renderErr(msg) {
+  document.getElementById('resultArea').innerHTML=`<div class="card"><div class="empty"><div class="ei">❌</div><div style="color:var(--red);margin-bottom:6px">${msg}</div><div style="font-size:12px">Check server is running and API key is set.</div></div></div>`;
+}
+
+// History
+function addHist(res, subj) {
+  hist.unshift({res,subj,ts:new Date().toLocaleTimeString()});
+  if(hist.length>20) hist.pop(); renderHist();
+}
+function renderHist() {
+  if(!hist.length) return;
+  document.getElementById('histArea').innerHTML=`<table class="ht">
+    <thead><tr><th>Time</th><th>Subject</th><th>Verdict</th><th>Conf.</th></tr></thead>
+    <tbody>${hist.map((h,i)=>`<tr onclick="renderResult(hist[${i}].res)">
+      <td style="color:var(--muted);white-space:nowrap">${h.ts}</td>
+      <td>${(h.subj||'').slice(0,30)}${h.subj?.length>30?'…':''}</td>
+      <td><span class="pill ${h.res.verdict}">${h.res.verdict}</span>${h.res.scoring?.llm_needed?'<span class="pill-llm">LLM</span>':''}</td>
+      <td>${Math.round(h.res.confidence*100)}%</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+function clearHist() { hist=[]; document.getElementById('histArea').innerHTML='<div class="empty" style="padding:16px"><div style="font-size:13px">No scans yet</div></div>'; }
+
+// Clear form
+function clearForm() {
+  ['fs','fb','ff','fr','fu','fa','fjson'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('fspf').value=''; document.getElementById('fdkim').value='';
+  clearEml();
+  document.getElementById('resultArea').innerHTML='<div class="card"><div class="empty"><div class="ei">🛡️</div><div>Submit an email to see detection results</div></div></div>';
+}
+
+// Toast
+function toast(msg, isErr=false, isOk=false) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className=`toast show${isErr?' err':isOk?' ok':''}`;
+  clearTimeout(t._t); t._t=setTimeout(()=>t.className='toast',3000);
+}
+</script>
+</body>
+</html>

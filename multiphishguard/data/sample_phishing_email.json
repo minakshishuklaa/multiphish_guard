@@ -1,0 +1,22 @@
+{
+  "email_id": "sample-001",
+  "subject": "Your Amazon order needs attention",
+  "body": "Dear Customer, We noticed suspicious activity on your Amazon account. Please verify your identity immediately to avoid suspension. Click the link below to confirm your details.",
+  "sender": "security@amaz0n-support.tk",
+  "reply_to": "collect@data-harvest.com",
+  "headers": {
+    "spf": "fail",
+    "dkim": "fail",
+    "message-id": ""
+  },
+  "urls": [
+    "http://amaz0n.secure-verify.tk/account?redirect=http://collect.evil.com"
+  ],
+  "attachments": [
+    {
+      "filename": "account_statement.pdf.exe",
+      "content_type": "application/x-msdownload",
+      "size": 204800
+    }
+  ]
+}

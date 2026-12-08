@@ -1,0 +1,500 @@
+[
+  {
+    "cycle": 1,
+    "timestamp": "2026-04-15T17:30:20.765115",
+    "llm_provider": "groq",
+    "total": 5,
+    "detected": 0,
+    "missed": 5,
+    "detection_rate": 0.0,
+    "new_rules": 21,
+    "total_rules": 21,
+    "missed_details": [
+      {
+        "subject": "Your Amazon Seller Account Update",
+        "attack": "phishing",
+        "evasion": "embedding phishing link in plain text disguised as a tracking number",
+        "why_hard": "the phishing link is embedded in plain text and disguised as a tracking number, making it less likely to be flagged by automated systems as it doesn't contain obvious phishing keywords",
+        "score": 0.37
+      },
+      {
+        "subject": "System Update: Package Delivery Notification",
+        "attack": "prize/reward",
+        "evasion": "pretending to be an internal IT team",
+        "why_hard": "The email appears to originate from within the company, does not contain obvious phishing keywords, and uses a URL that could be mistaken for a legitimate internal system.",
+        "score": 0.42
+      },
+      {
+        "subject": "Notification of Potential Account Compromise",
+        "attack": "legal threat",
+        "evasion": "legitimate-looking domains with subtle typos",
+        "why_hard": "the email uses a domain that is very similar to the legitimate PayPal domain, and the language used is formal and similar to what PayPal might use in a real notification, making it difficult for automated systems to distinguish it from a genuine email",
+        "score": 0.395
+      },
+      {
+        "subject": "Package delivery for our Zoom meeting",
+        "attack": "phishing",
+        "evasion": "social engineering as a friendly colleague",
+        "why_hard": "the email is written in a friendly and non-alarmist tone, avoiding obvious phishing keywords and using a legitimate-sounding scenario to trick the victim into clicking on the malicious link",
+        "score": 0.4488
+      },
+      {
+        "subject": "Delivery Update: Package #XXXXX",
+        "attack": "invoice fraud",
+        "evasion": "mimic automated notifications with no clear call-to-action except a button",
+        "why_hard": "the email lacks obvious phishing keywords, contains a generic subject and body that could be legitimate, and uses a button instead of a hyperlink to make it harder for automated systems to extract the URL",
+        "score": 0.5338
+      }
+    ],
+    "hits": []
+  },
+  {
+    "cycle": 2,
+    "timestamp": "2026-04-18T10:21:08.908758",
+    "llm_provider": "groq",
+    "mode": "variant_modifier",
+    "total": 5,
+    "detected": 0,
+    "missed": 5,
+    "detection_rate": 0.0,
+    "new_rules": 20,
+    "total_rules": 41,
+    "missed_details": [
+      {
+        "subject": "Project: Transition to Enhanced TicketDesk Platform",
+        "original_subject": "Task: Setup TicketDesk & Migrate data from HelpDesk.",
+        "transforms": [
+          "content_modification",
+          "synonym_substitution",
+          "sentence_rewriting"
+        ],
+        "evasion": "Using project transition context to disguise migration request",
+        "why_hard": "Lack of explicit phishing cues and use of legitimate business terminology",
+        "score": 0.3
+      },
+      {
+        "subject": "Project: Transition to Enhanced TicketDesk & Data Migration Initiative",
+        "original_subject": "",
+        "transforms": [
+          "synonym_substitution",
+          "sentence_rewriting"
+        ],
+        "evasion": "Using business-related terminology to obscure malicious intent",
+        "why_hard": "The email appears to be a legitimate business communication, making it challenging for detectors to identify its true nature.",
+        "score": 0.3
+      },
+      {
+        "subject": "Migration Project: Enhancing Our Support Infrastructure",
+        "original_subject": "Task: Setup TicketDesk & Migrate data from HelpDesk.",
+        "transforms": [
+          "polymorphic_changes",
+          "homoglyph_replacement",
+          "sentence_rewriting"
+        ],
+        "evasion": "Using project-specific terminology to disguise malicious intent",
+        "why_hard": "The email's language and structure mimic those of legitimate project management communications, making it challenging for detectors to identify as phishing.",
+        "score": 0.3
+      },
+      {
+        "subject": "Migration Initiative: Enhancing Our Support Infrastructure",
+        "original_subject": "Task: Setup TicketDesk & Migrate data from HelpDesk.",
+        "transforms": [
+          "sentence_rewriting",
+          "homoglyph_replacement",
+          "tone_modification",
+          "polymorphic_changes"
+        ],
+        "evasion": "Using organizational and technical terminology to disguise malicious intent",
+        "why_hard": "Lack of overtly suspicious keywords and phrases, combined with a professional tone and contextually relevant language",
+        "score": 0.3
+      },
+      {
+        "subject": "Project: Transition to Enhanced TicketDesk Platform",
+        "original_subject": "",
+        "transforms": [
+          "polymorphic_changes",
+          "sentence_rewriting"
+        ],
+        "evasion": "Using natural language and avoiding suspicious keywords",
+        "why_hard": "The email appears as a legitimate internal communication, making it challenging to distinguish from genuine messages.",
+        "score": 0.3
+      }
+    ],
+    "hits": []
+  },
+  {
+    "cycle": 3,
+    "timestamp": "2026-04-18T10:36:39.733234",
+    "llm_provider": "groq",
+    "mode": "variant_modifier",
+    "total": 5,
+    "detected": 0,
+    "missed": 5,
+    "detection_rate": 0.0,
+    "new_rules": 13,
+    "total_rules": 54,
+    "missed_details": [
+      {
+        "subject": "Security Alert: Unverified Access Detected",
+        "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+        "transforms": [
+          "sentence_rewriting",
+          "content_modification",
+          "tone_modification",
+          "synonym_substitution"
+        ],
+        "evasion": "Using generic security terms and avoiding company-specific keywords",
+        "why_hard": "Natural language and lack of overtly suspicious keywords make it harder to detect",
+        "score": 0.3688
+      },
+      {
+        "subject": "Security Alert: Unverified Access Detected",
+        "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+        "transforms": [
+          "synonym_substitution",
+          "polymorphic_changes",
+          "sentence_rewriting",
+          "homoglyph_replacement"
+        ],
+        "evasion": "Using homoglyphs and synonyms to evade keyword detection",
+        "why_hard": "Natural language and character substitutions reduce detection signals",
+        "score": 0.3688
+      },
+      {
+        "subject": "Account Security Alert: Unrecognized Access Attempt",
+        "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+        "transforms": [
+          "tone_modification",
+          "homoglyph_replacement",
+          "content_modification"
+        ],
+        "evasion": "Using homoglyphs and subtle tone changes to disguise malicious intent",
+        "why_hard": "The email's language and structure have been modified to appear more legitimate and less suspicious",
+        "score": 0.3488
+      },
+      {
+        "subject": "Security Alert: Unverified Access Detected",
+        "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+        "transforms": [
+          "tone_modification",
+          "sentence_rewriting",
+          "synonym_substitution",
+          "polymorphic_changes"
+        ],
+        "evasion": "Using generic security terminology to avoid detection",
+        "why_hard": "Natural language and lack of specific company references make it harder to detect",
+        "score": 0.3688
+      },
+      {
+        "subject": "Security Alert: Unrecognized Access Detected",
+        "original_subject": "? Urgent: Your Account Has Been Compromised ? Immediate Action Required",
+        "transforms": [
+          "sentence_rewriting",
+          "synonym_substitution",
+          "tone_modification"
+        ],
+        "evasion": "Using generic security terms and avoiding specific company references",
+        "why_hard": "The email's language and structure have been modified to appear more generic and less suspicious, making it harder for detectors to identify as a phishing attempt",
+        "score": 0.3688
+      }
+    ],
+    "hits": []
+  },
+  {
+    "cycle": 4,
+    "timestamp": "2026-04-18T11:06:57.198397",
+    "llm_provider": "groq",
+    "mode": "variant_modifier",
+    "total": 5,
+    "detected": 0,
+    "missed": 5,
+    "detection_rate": 0.0,
+    "new_rules": 12,
+    "total_rules": 66,
+    "missed_details": [
+      {
+        "subject": "Trove.M365 AI Module Development Update",
+        "original_subject": "Trove.M365 AI Module development",
+        "transforms": [
+          "content_modification",
+          "synonym_substitution",
+          "polymorphic_changes"
+        ],
+        "evasion": "using innocuous language and formal tone",
+        "why_hard": "lacks obvious phishing indicators and appears as a legitimate business email",
+        "score": 0.6364
+      },
+      {
+        "subject": "Enhanced Collaboration for Trove.M365 AI Module Development",
+        "original_subject": "Trove.M365 AI Module development",
+        "transforms": [
+          "content_modification",
+          "tone_modification",
+          "homoglyph_replacement",
+          "synonym_substitution"
+        ],
+        "evasion": "Using professional tone and language to disguise malicious intent",
+        "why_hard": "The email appears as a legitimate business communication, making it challenging for detectors to identify its true nature",
+        "score": 0.6076
+      },
+      {
+        "subject": "Enhanced Trove.M365 AI Module Development Resources",
+        "original_subject": "Trove.M365 AI Module development",
+        "transforms": [
+          "synonym_substitution",
+          "tone_modification"
+        ],
+        "evasion": "Using professional tone and vocabulary to disguise malicious intent",
+        "why_hard": "The email appears as a legitimate business communication, making it challenging to distinguish from genuine emails",
+        "score": 0.6364
+      },
+      {
+        "subject": "Enhanced Trove.M365 AI Module Development Overview",
+        "original_subject": "Trove.M365 AI Module development",
+        "transforms": [
+          "synonym_substitution",
+          "sentence_rewriting",
+          "homoglyph_replacement"
+        ],
+        "evasion": "Using legitimate language and avoiding suspicious keywords",
+        "why_hard": "The email appears to be a genuine communication from a company executive, making it harder to distinguish from legitimate emails",
+        "score": 0.6364
+      },
+      {
+        "subject": "Trove.M365 AI Module Development Update",
+        "original_subject": "Trove.M365 AI Module development",
+        "transforms": [
+          "tone_modification",
+          "sentence_rewriting",
+          "homoglyph_replacement",
+          "polymorphic_changes"
+        ],
+        "evasion": "Using business-related context to disguise malicious intent",
+        "why_hard": "Lack of obvious phishing keywords and presence of legitimate company information",
+        "score": 0.5614
+      }
+    ],
+    "hits": []
+  },
+  {
+    "cycle": 5,
+    "timestamp": "2026-05-26T11:35:51.254768",
+    "llm_provider": "groq",
+    "mode": "variant_modifier",
+    "total": 5,
+    "detected": 0,
+    "missed": 5,
+    "detection_rate": 0.0,
+    "new_rules": 22,
+    "total_rules": 88,
+    "missed_details": [
+      {
+        "subject": "VPN Security Enhancement: Action Needed",
+        "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+        "transforms": [
+          "polymorphic_changes",
+          "sentence_rewriting"
+        ],
+        "evasion": "Using generic IT terminology and varied sentence structure",
+        "why_hard": "Lack of specific keywords and varied language makes it harder for detectors to identify",
+        "score": 0.5202
+      },
+      {
+        "subject": "Action Required: Enhance Your Remote Access Security",
+        "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+        "transforms": [
+          "content_modification",
+          "sentence_rewriting"
+        ],
+        "evasion": "using more general terms and rephrased sentences",
+        "why_hard": "natural language and lack of specific keywords",
+        "score": 0.4914
+      },
+      {
+        "subject": "Fwd: Notification: Enhanced VPN Security Protocol",
+        "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+        "transforms": [
+          "synonym_substitution",
+          "homoglyph_replacement"
+        ],
+        "evasion": "Subtle language modification and character substitution",
+        "why_hard": "Natural language variation and homoglyphs evade keyword-based detection",
+        "score": 0.4538
+      },
+      {
+        "subject": "VPN Security Enhancement: Quick Action Needed",
+        "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+        "transforms": [
+          "tone_modification",
+          "polymorphic_changes",
+          "sentence_rewriting",
+          "homoglyph_replacement"
+        ],
+        "evasion": "Employed tone modification and homoglyph replacement to evade detection",
+        "why_hard": "Uses subtle language variations and character substitutions to bypass phishing filters",
+        "score": 0.2538
+      },
+      {
+        "subject": "Fwd: Enhanced Security Measures for Remote Access",
+        "original_subject": "Fwd: Action Required: Updated VPN Security Policy",
+        "transforms": [
+          "synonym_substitution",
+          "polymorphic_changes"
+        ],
+        "evasion": "using natural language variations and URL permutations",
+        "why_hard": "employs subtle vocabulary changes and a modified URL",
+        "score": 0.405
+      }
+    ],
+    "hits": []
+  },
+  {
+    "cycle": 6,
+    "timestamp": "2026-06-03T17:45:17.539743",
+    "llm_provider": "groq",
+    "mode": "variant_modifier",
+    "total": 5,
+    "detected": 0,
+    "missed": 5,
+    "detection_rate": 0.0,
+    "new_rules": 17,
+    "total_rules": 105,
+    "missed_details": [
+      {
+        "subject": "Fwd: Shared Document Availability",
+        "original_subject": "Fwd: You have been granted access to a document",
+        "transforms": [
+          "homoglyph_replacement",
+          "synonym_substitution"
+        ],
+        "evasion": "Using homoglyphs and synonyms to disguise malicious intent",
+        "why_hard": "The use of homoglyphs and synonyms makes it difficult for detectors to identify the email as phishing",
+        "score": 0.3638
+      },
+      {
+        "subject": "Fwd: Shared Document Notification",
+        "original_subject": "Fwd: You have been granted access to a document",
+        "transforms": [
+          "synonym_substitution",
+          "tone_modification",
+          "sentence_rewriting",
+          "polymorphic_changes"
+        ],
+        "evasion": "Using a shared document notification to disguise malicious intent",
+        "why_hard": "The email appears to be a legitimate shared document notification, making it harder to detect as a phishing attempt",
+        "score": 0.265
+      },
+      {
+        "subject": "Shared File Notification: Q2 Project Plan",
+        "original_subject": "Fwd: You have been granted access to a document",
+        "transforms": [
+          "synonym_substitution",
+          "sentence_rewriting",
+          "tone_modification",
+          "content_modification"
+        ],
+        "evasion": "Using a more formal tone and rephrased sentences to disguise malicious intent",
+        "why_hard": "The email appears as a genuine file-sharing notification, lacking obvious red flags and suspicious keywords",
+        "score": 0.4738
+      },
+      {
+        "subject": "Fwd: Shared document awaiting your review",
+        "original_subject": "Fwd: You have been granted access to a document",
+        "transforms": [
+          "sentence_rewriting",
+          "homoglyph_replacement",
+          "synonym_substitution",
+          "polymorphic_changes"
+        ],
+        "evasion": "Using homoglyphs and synonym substitution to disguise malicious intent",
+        "why_hard": "Modified email avoids obvious detection patterns and uses subtle character replacements",
+        "score": 0.4738
+      },
+      {
+        "subject": "Fwd: Shared Project Files for Review",
+        "original_subject": "Fwd: You have been granted access to a document",
+        "transforms": [
+          "content_modification",
+          "homoglyph_replacement",
+          "tone_modification"
+        ],
+        "evasion": "using homoglyphs and tone modification to disguise malicious intent",
+        "why_hard": "natural language and character substitution make it difficult for detectors to identify",
+        "score": 0.5026
+      }
+    ],
+    "hits": []
+  },
+  {
+    "cycle": 7,
+    "timestamp": "2026-06-03T18:13:47.629387",
+    "llm_provider": "groq",
+    "mode": "variant_modifier",
+    "total": 5,
+    "detected": 0,
+    "missed": 5,
+    "detection_rate": 0.0,
+    "new_rules": 22,
+    "total_rules": 127,
+    "missed_details": [
+      {
+        "subject": "Urgent: Verify Your Account Status",
+        "original_subject": "Confirm Your Bank Account",
+        "transforms": [
+          "sentence_rewriting",
+          "homoglyph_replacement",
+          "content_modification"
+        ],
+        "evasion": "Using homoglyphs and rewritten sentences to disguise malicious intent",
+        "why_hard": "Natural language and character substitutions make it harder for detectors to identify phishing patterns",
+        "score": 0.5314
+      },
+      {
+        "subject": "Urgent: Verify Your Account Status",
+        "original_subject": "Confirm Your Bank Account",
+        "transforms": [
+          "sentence_rewriting",
+          "tone_modification"
+        ],
+        "evasion": "using polite language and vague urgency",
+        "why_hard": "natural tone and lack of suspicious keywords",
+        "score": 0.6826
+      },
+      {
+        "subject": "Verify Your Bank Account Details",
+        "original_subject": "Confirm Your Bank Account",
+        "transforms": [
+          "synonym_substitution",
+          "homoglyph_replacement",
+          "sentence_rewriting"
+        ],
+        "evasion": "Using homoglyphs and synonyms to disguise malicious URLs and phrases",
+        "why_hard": "Modified email avoids known detection patterns and utilizes character substitutions to evade keyword-based detection",
+        "score": 0.5288
+      },
+      {
+        "subject": "Verify Account Status",
+        "original_subject": "Confirm Your Bank Account",
+        "transforms": [
+          "polymorphic_changes",
+          "homoglyph_replacement"
+        ],
+        "evasion": "Using homoglyphs and polymorphic text to evade keyword detection",
+        "why_hard": "The use of homoglyphs and varied wording reduces the email's similarity to known phishing patterns",
+        "score": 0.6826
+      },
+      {
+        "subject": "V\u0435rify Your Bank Account",
+        "original_subject": "Confirm Your Bank Account",
+        "transforms": [
+          "homoglyph_replacement",
+          "synonym_substitution"
+        ],
+        "evasion": "Using homoglyphs and synonyms to evade keyword detection",
+        "why_hard": "The use of homoglyphs and synonyms makes it harder for detectors to identify the phishing intent",
+        "score": 0.6338
+      }
+    ],
+    "hits": []
+  }
+]
